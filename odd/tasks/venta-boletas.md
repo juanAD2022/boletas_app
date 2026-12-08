@@ -31,18 +31,18 @@ S7a — Alcance del repositorio (decisión del usuario): el proyecto queda en gi
 
 | ID | Tarea | Specs | Ruta | Commit |
 | --- | --- | --- | --- | --- |
-| T1 | Scaffold del proyecto Node, git init y rama de trabajo | S6 | inline | c1 |
-| T2 | Capa de datos: conexión, migraciones y seed (users, events, payment_methods, sales) | S3a | inline | c1 |
-| T3 | Autenticación: scrypt, sesión, guard y rutas de login/logout/session | S1 | inline | c2 |
-| T4 | Servicio de ventas con la regla de 3 boletas por cédula (transacción atómica) y rutas API | S3, S3a | inline | c2 |
-| T5 | Tests de backend (login, regla de cédula, concurrencia) | S5, S3a | inline | c2 |
-| T6 | Página de login y redirección automática | S1 | inline | c3 |
-| T7 | Shell de la app con las 3 pestañas y cierre de sesión | S2, S4 | inline | c3 |
-| T8 | Carrusel de conciertos próximos (mínimo 3) | S2 | inline | c3 |
-| T9 | Formulario de compra, lista de medios de pago y panel de compras | S3, S3a | inline | c4 |
-| T10 | Test de UI del login con Playwright | S5, S5a | inline | c4 |
-| T11 | Documentos de requerimientos: funcionales, no funcionales, dominio e interfaz | S7 | inline | c5 |
-| T12 | README y guion del video de entrega | S7, S7a | inline | c5 |
+| T1 | Scaffold del proyecto Node, git init y rama de trabajo | S6 | inline | df791df |
+| T2 | Capa de datos: conexión, migraciones y seed (users, events, payment_methods, sales) | S3a | inline | fca57d3 |
+| T3 | Autenticación: scrypt, sesión, guard y rutas de login/logout/session | S1 | inline | fca57d3 |
+| T4 | Servicio de ventas con la regla de 3 boletas por cédula (transacción atómica) y rutas API | S3, S3a | inline | fca57d3 |
+| T5 | Tests de backend (login, regla de cédula, concurrencia) — 19 pruebas | S5, S3a | inline | fca57d3 |
+| T6 | Página de login y redirección automática | S1 | inline | 10ab36b |
+| T7 | Shell de la app con las 3 pestañas y cierre de sesión | S2, S4 | inline | 10ab36b |
+| T8 | Carrusel de conciertos próximos (mínimo 3) | S2 | inline | 10ab36b |
+| T9 | Formulario de compra, lista de medios de pago y panel de compras | S3, S3a | inline | 10ab36b |
+| T10 | Test de UI del login con Playwright — 10 pruebas | S5, S5a | inline | b0cf75e |
+| T11 | Documentos de requerimientos: funcionales, no funcionales, dominio e interfaz | S7 | inline | 6238d78 |
+| T12 | README y guion del video de entrega | S7, S7a | inline | 6238d78 |
 | T13 | Verificación final: suite completa y prueba manual de punta a punta | S1-S7 | inline | — |
 
 ## Log
@@ -67,3 +67,7 @@ L4 — Repositorio: "Dejalo local por ahora". Sin remoto.
 L5 — Alcance de la prueba del login: "Backend y también UI", con Playwright como dependencia de desarrollo.
 
 L6 — Observación del entorno: `gh` CLI instalado pero sin autenticar; Node v22.23.1 con `node:sqlite` disponible sin flag (solo `ExperimentalWarning`).
+
+L7 — Evidencia de implementación (T13): `npm test` → 19 pruebas, 19 correctas, 0 fallas (661 ms). `npx playwright test` → 10 pruebas, 10 correctas (14,4 s). El navegador Chromium no arranca en esta máquina (falta `libnspr4.so` y no hay `sudo` sin contraseña), así que la suite de UI se ejecuta en Firefox; queda documentado en el README y en el config de Playwright. Verificación manual: capturas de login, carrusel y panel de compras revisadas; se corrigieron tres defectos visuales reales (texto del afiche superpuesto al título, columna Total recortada, fechas partidas en tres líneas) y un defecto funcional (el aviso de cupo por cédula dependía del evento `change` en vez de `input`).
+
+L8 — Revisión nativa (RDD on) sobre el candidato `df791dfa968fd54eafd455692f1e2ce379afa0fe..HEAD` (committed-only): `assess` devolvió riesgo alto (`hot_path` en `src/routes/auth.js`) y `reviewDue: true`; se inició la revisión con lentes risk, resilience y reliability. La captura quedó bloqueada por **configuración**: no hay modelo asignado a la clave de ruteo `review-risk` en la configuración de modelos del host. Linaje: `review-3b0ff30e06dafc85`. Ni el código ni la entrega están bloqueados: falta que el responsable asigne los modelos de revisión y luego se reanuda con STATUS sobre ese linaje.
