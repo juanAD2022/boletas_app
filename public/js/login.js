@@ -4,18 +4,33 @@ const form = document.querySelector('#login-form');
 const errorBox = document.querySelector('#login-error');
 const usernameInput = document.querySelector('#username');
 const passwordInput = document.querySelector('#password');
+const rememberInput = document.querySelector('#remember');
+const forgotToggle = document.querySelector('#forgot-toggle');
+const helpBox = document.querySelector('#login-help');
 const submitButton = form.querySelector('button[type="submit"]');
 const submitLabel = submitButton.textContent;
 
 function showError(message) {
   errorBox.textContent = message;
   errorBox.hidden = false;
+  for (const input of [usernameInput, passwordInput]) {
+    if (input.value.trim() === '') input.setAttribute('aria-invalid', 'true');
+  }
 }
 
 function clearError() {
   errorBox.hidden = true;
   errorBox.textContent = '';
+  usernameInput.removeAttribute('aria-invalid');
+  passwordInput.removeAttribute('aria-invalid');
 }
+
+/** La ayuda de contraseña se despliega en el lugar: no hay autoservicio. */
+forgotToggle.addEventListener('click', () => {
+  const willOpen = helpBox.hidden;
+  helpBox.hidden = !willOpen;
+  forgotToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+});
 
 /**
  * Si ya hay una sesión activa, no tiene sentido pedir credenciales de nuevo:
@@ -48,7 +63,7 @@ form.addEventListener('submit', async (event) => {
   try {
     await api('/api/auth/login', {
       method: 'POST',
-      body: { username, password },
+      body: { username, password, remember: Boolean(rememberInput?.checked) },
       redirectOnUnauthorized: false
     });
 

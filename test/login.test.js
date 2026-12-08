@@ -99,6 +99,28 @@ describe('Login', () => {
     assert.equal(protegida.status, 401);
   });
 
+  test('Recordarme extiende la cookie a 30 días y sin marcarlo vence con la jornada', async () => {
+    // express-session escribe el vencimiento como Expires, no como Max-Age.
+    function milisegundosHastaVencer(rawCookie) {
+      const coincidencia = /Expires=([^;]+)/.exec(rawCookie ?? '');
+      return coincidencia ? Date.parse(coincidencia[1]) - Date.now() : null;
+    }
+
+    const unDia = 24 * 60 * 60 * 1000;
+
+    const conRecordarme = await login(baseUrl, { ...ADMIN, remember: true });
+    assert.equal(conRecordarme.response.status, 200);
+    assert.match(conRecordarme.rawCookie, /HttpOnly/i);
+
+    const treintaDias = milisegundosHastaVencer(conRecordarme.rawCookie);
+    assert.ok(treintaDias > 29 * unDia, `esperaba ~30 días, obtuvo ${treintaDias} ms`);
+
+    const sinRecordarme = await login(baseUrl, ADMIN);
+    const ochoHoras = milisegundosHastaVencer(sinRecordarme.rawCookie);
+    assert.ok(ochoHoras <= 8 * 60 * 60 * 1000 + 60_000, `esperaba ~8 horas, obtuvo ${ochoHoras} ms`);
+    assert.ok(ochoHoras < 29 * unDia);
+  });
+
   test('la contraseña no viaja ni se devuelve en texto plano', async () => {
     const { body } = await login(baseUrl, ADMIN);
     const serializado = JSON.stringify(body);

@@ -38,8 +38,9 @@ export async function login(baseUrl, credentials = ADMIN) {
   });
 
   const setCookie = response.headers.getSetCookie?.() ?? [];
-  const cookie = setCookie.length > 0 ? setCookie[0].split(';')[0] : null;
-  return { response, cookie, body: await response.json() };
+  const rawCookie = setCookie.length > 0 ? setCookie[0] : null;
+  const cookie = rawCookie ? rawCookie.split(';')[0] : null;
+  return { response, cookie, rawCookie, body: await response.json() };
 }
 
 /** fetch con cookie de sesión opcional. */

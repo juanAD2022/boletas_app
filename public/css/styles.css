@@ -24,6 +24,8 @@
   --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
   --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
+  --font-geometric: "Century Gothic", "Avenir Next", "Segoe UI", "Trebuchet MS", system-ui,
+    sans-serif;
 }
 
 * {
@@ -297,17 +299,193 @@ button:disabled {
   -webkit-backdrop-filter: blur(26px) saturate(130%);
 }
 
+/* --- Tarjeta de login: campos minimalistas, jerarquía centrada ---------- */
+
+.login-card .brand {
+  justify-content: center;
+  margin-bottom: 1.3rem;
+}
+
+/* Título centrado en negrita con sans-serif geométrica. */
 .login-card h1 {
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-geometric);
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-align: center;
 }
 
 /* Sobre vidrio el texto secundario necesita un punto más de luz: el token
    --muted está calibrado para superficies opacas. */
 .login-card .muted {
   margin-top: 0;
-  margin-bottom: 1.75rem;
-  font-size: 0.92rem;
+  margin-bottom: 1.6rem;
+  font-size: 0.88rem;
   color: #c3ccdf;
+  text-align: center;
+}
+
+/* Campos sin caja: sólo una línea inferior sólida y el icono a la derecha. */
+.field-line {
+  margin-bottom: 1.1rem;
+}
+
+.field-line label {
+  margin-bottom: 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #aeb8cd;
+}
+
+.field-line-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-line input {
+  width: 100%;
+  padding: 0.6rem 2rem 0.6rem 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 0;
+  color: var(--text);
+  box-shadow: none;
+}
+
+/* Un campo minimalista no lleva superficie: se anula el fondo translúcido que
+   la tarjeta de vidrio aplica a los inputs en general. */
+.login-card .field-line input {
+  background: transparent;
+}
+
+.field-line input::placeholder {
+  color: rgba(195, 204, 223, 0.5);
+}
+
+/* El foco sigue siendo visible: la línea pasa al acento y se duplica. */
+.field-line input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
+  box-shadow: 0 1px 0 0 var(--accent);
+}
+
+.field-line input[aria-invalid="true"] {
+  border-bottom-color: var(--danger);
+  box-shadow: 0 1px 0 0 var(--danger);
+}
+
+.field-icon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Fila compacta: Remember me oscuro a la izquierda, ayuda a la derecha. */
+.login-aux {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 0.4rem 0 1.15rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.check input {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+  background: rgba(11, 13, 23, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 3px;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.check input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.check input:checked::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 2px solid var(--accent-ink);
+  border-bottom: 2px solid var(--accent-ink);
+  transform: rotate(-45deg) translateY(-1px);
+}
+
+.check input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.link-button {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-button:hover {
+  color: var(--accent);
+}
+
+.login-help {
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.7rem;
+  background: rgba(11, 13, 23, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* Botón rectangular de ancho completo con esquinas apenas redondeadas. */
+.login-card .btn-primary {
+  border-radius: 6px;
+}
+
+.login-foot {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.login-foot strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
 /* Los campos mantienen una superficie propia: dentro de un contenedor
@@ -362,6 +540,14 @@ button:disabled {
     background: linear-gradient(180deg, rgba(29, 36, 57, 0.8) 0%, rgba(20, 25, 42, 0.72) 100%);
     backdrop-filter: blur(20px) saturate(125%);
     -webkit-backdrop-filter: blur(20px) saturate(125%);
+  }
+
+  /* En angosto los controles auxiliares se apilan: en una línea quedaban
+     pegados entre sí. */
+  .login-aux {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 }
 

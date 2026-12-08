@@ -20,16 +20,27 @@ Describe qué ve y qué puede hacer el operario en pantalla.
 
 ## RI-01 — Ventana de login
 
+**Estilo de campos:** los campos no tienen caja cerrada. Muestran sólo una línea
+inferior sólida, la etiqueta alineada a la izquierda por encima de esa línea y un
+icono sólido a la derecha. Al enfocar, la línea pasa al color de acento y se
+duplica en grosor, de modo que el foco de teclado sigue siendo visible sin caja.
+
+**Jerarquía:** título centrado en negrita con una sans-serif geométrica,
+subtítulo centrado y controles auxiliares compactos entre los campos y el botón.
+
 | Elemento | Tipo | Comportamiento |
 | --- | --- | --- |
 | Fondo de pantalla | imagen | Foto de boletas de concierto a pantalla completa con velo oscuro y tinte azul; queda detrás de todo |
 | Titular de marca | texto | `La próxima noche empieza acá.` con la segunda frase en acento; refuerza el motivo de las boletas |
 | Logotipo "Boletas" | marca | Identifica la aplicación, dentro de la tarjeta del formulario |
 | Título `Iniciar sesión` | encabezado | — |
-| Campo `Usuario` | texto | Foco inicial; autocompletado del navegador habilitado |
-| Campo `Contraseña` | contraseña | Los caracteres no se muestran |
-| Botón `Ingresar` | envío | Durante el envío se deshabilita y muestra `Ingresando…` |
-| Mensaje de error | alerta | Aparece sobre el botón, con borde y color de error |
+| Campo `Usuario` | texto, línea inferior | Foco inicial; etiqueta arriba a la izquierda e icono sólido de persona a la derecha |
+| Campo `Contraseña` | contraseña, línea inferior | Los caracteres no se muestran; icono sólido de candado a la derecha |
+| Control `Recordarme` | casilla | Extiende la sesión a 30 días; sin marcar, vence con la jornada (8 horas) |
+| Ayuda `¿Olvidaste la contraseña?` | botón de texto | Despliega en el lugar la indicación de pedir el restablecimiento al responsable del sistema |
+| Botón `Ingresar` | envío | Ancho completo, esquinas apenas redondeadas; durante el envío se deshabilita y muestra `Ingresando…` |
+| Mensaje de error | alerta | Aparece sobre el botón, con borde y color de error; los campos vacíos quedan marcados |
+| Pie de la tarjeta | texto | `Acceso exclusivo para operarios`, con `administrador` en negrita |
 
 **Comportamiento:** con credenciales correctas, la segunda ventana se abre
 automáticamente, sin pasos intermedios. Con credenciales incorrectas, el

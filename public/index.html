@@ -27,36 +27,73 @@
           <p class="muted">Acceso para operarios de venta.</p>
 
           <form id="login-form" novalidate>
-            <div class="field">
+            <div class="field field-line">
               <label for="username">Usuario</label>
-              <input
-                id="username"
-                name="username"
-                type="text"
-                autocomplete="username"
-                placeholder="Operario"
-                data-testid="username"
-                required
-              />
+              <div class="field-line-box">
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  autocomplete="username"
+                  placeholder="Operario"
+                  data-testid="username"
+                  required
+                />
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    fill="currentColor"
+                    d="M12 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 12c4.42 0 8 2.46 8 5.5V22H4v-2.5C4 16.46 7.58 14 12 14Z"
+                  />
+                </svg>
+              </div>
             </div>
 
-            <div class="field">
+            <div class="field field-line">
               <label for="password">Contraseña</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                placeholder="••••••••"
-                data-testid="password"
-                required
-              />
+              <div class="field-line-box">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  data-testid="password"
+                  required
+                />
+                <svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path
+                    fill="currentColor"
+                    d="M12 2a5 5 0 0 0-5 5v2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm3 7H9V7a3 3 0 0 1 6 0v2Z"
+                  />
+                </svg>
+              </div>
             </div>
+
+            <div class="login-aux">
+              <label class="check">
+                <input type="checkbox" id="remember" name="remember" data-testid="remember" />
+                <span>Recordarme</span>
+              </label>
+
+              <button type="button" class="link-button" id="forgot-toggle" aria-expanded="false" aria-controls="login-help">
+                ¿Olvidaste la contraseña?
+              </button>
+            </div>
+
+            <p class="login-help" id="login-help" hidden>
+              La clave del operario la define el responsable del sistema. Pedile que la
+              restablezca y volvé a intentar.
+            </p>
 
             <p class="error" id="login-error" role="alert" data-testid="login-error" hidden></p>
 
             <button type="submit" class="btn-primary" data-testid="login-submit">Ingresar</button>
           </form>
+
+          <p class="login-foot">
+            Acceso exclusivo para operarios. Para sumar una cuenta, hablá con el
+            <strong>administrador</strong>.
+          </p>
         </div>
       </section>
     </main>

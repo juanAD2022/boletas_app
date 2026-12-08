@@ -51,6 +51,39 @@ test.describe('Login en el navegador', () => {
     await expect(page).toHaveURL(/\/(index\.html)?$/);
   });
 
+test('la ayuda de contraseña se despliega en el lugar', async ({ page }) => {
+    await page.goto('/');
+
+    const ayuda = page.locator('#login-help');
+    await expect(ayuda).toBeHidden();
+
+    const boton = page.getByRole('button', { name: '¿Olvidaste la contraseña?' });
+    await expect(boton).toHaveAttribute('aria-expanded', 'false');
+
+    await boton.click();
+
+    await expect(ayuda).toBeVisible();
+    await expect(ayuda).toContainText('responsable del sistema');
+    await expect(boton).toHaveAttribute('aria-expanded', 'true');
+  });
+
+  test('Recordarme deja una sesión de 30 días en el navegador', async ({ page, context }) => {
+    await page.goto('/');
+    await page.getByTestId('username').fill(ADMIN.username);
+    await page.getByTestId('password').fill(ADMIN.password);
+    await page.getByTestId('remember').check();
+    await page.getByTestId('login-submit').click();
+    await page.waitForURL('**/app.html');
+
+    const cookies = await context.cookies();
+    const sesion = cookies.find((cookie) => cookie.name === 'boletas.sid');
+    expect(sesion).toBeTruthy();
+    expect(sesion.httpOnly).toBe(true);
+
+    const diasDeVida = (sesion.expires * 1000 - Date.now()) / 86_400_000;
+    expect(diasDeVida).toBeGreaterThan(29);
+  });
+
   test('la pestaña Cerrar sesión vuelve al login y bloquea la segunda ventana', async ({
     page
   }) => {
