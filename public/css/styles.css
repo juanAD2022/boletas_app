@@ -173,18 +173,149 @@ button:disabled {
 /* --- Pantalla de login --------------------------------------------------- */
 
 .login-body {
+  padding: 0;
+  background: var(--bg);
+}
+
+.login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(400px, 0.9fr);
+  min-height: 100vh;
+}
+
+/* Panel visual: la foto de boletas sostiene la marca. El formulario vive sobre
+   una superficie propia, así el texto nunca depende del brillo de la imagen. */
+.login-visual {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  background-image: linear-gradient(rgba(11, 13, 23, 0.42), rgba(11, 13, 23, 0.42)),
+    linear-gradient(180deg, rgba(11, 13, 23, 0.1) 0%, rgba(11, 13, 23, 0.7) 55%, rgba(11, 13, 23, 0.97) 100%),
+    url("/img/boletos_fondo.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Perforación del boleto en el corte entre la foto y el formulario. */
+.login-visual::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -1px;
+  bottom: 0;
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(244, 201, 93, 0.5) 0 10px,
+    transparent 10px 22px
+  );
+}
+
+.login-visual-inner {
+  max-width: 30rem;
+}
+
+.login-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.login-headline {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.login-headline em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.login-visual-copy {
+  margin: 0;
+  max-width: 36ch;
+  color: #cfd6e8;
+  font-size: 0.95rem;
+}
+
+.login-panel {
   display: grid;
   place-items: center;
-  padding: 2rem 1.25rem;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: radial-gradient(900px 500px at 80% -10%, #1c2445 0%, var(--bg) 60%);
 }
 
 .login-card {
-  width: min(420px, 100%);
-  padding: 2.25rem 2rem 2rem;
+  width: min(400px, 100%);
+  padding: 2rem 1.85rem 1.85rem;
   background: linear-gradient(180deg, var(--surface-raised), var(--surface));
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+}
+
+/* En pantallas angostas la foto pasa a ser el fondo de toda la pantalla y el
+   formulario queda en primer plano sobre su propia superficie. */
+@media (max-width: 860px) {
+  .login-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .login-visual {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    /* La firma de marca queda al pie, debajo del formulario. */
+    padding: 1.75rem 1.5rem;
+    background-image: linear-gradient(rgba(11, 13, 23, 0.5), rgba(11, 13, 23, 0.5)),
+      linear-gradient(180deg, rgba(11, 13, 23, 0.35) 0%, rgba(11, 13, 23, 0.82) 60%, rgba(11, 13, 23, 0.94) 100%),
+      url("/img/boletos_fondo.jpg");
+  }
+
+  .login-visual::after {
+    display: none;
+  }
+
+  /* En móvil sólo sobrevive la línea de marca: el titular competiría con el
+     formulario, que es el único trabajo de esta pantalla. */
+  .login-headline,
+  .login-visual-copy {
+    display: none;
+  }
+
+  .login-visual-inner {
+    max-width: none;
+  }
+
+  .login-panel {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    background: transparent;
+  }
+
+  .login-card {
+    background: linear-gradient(
+      180deg,
+      rgba(29, 36, 57, 0.97),
+      rgba(22, 27, 46, 0.97)
+    );
+    backdrop-filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card,
+  .login-visual {
+    transition: none;
+  }
 }
 
 .brand {

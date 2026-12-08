@@ -22,7 +22,9 @@ Describe qué ve y qué puede hacer el operario en pantalla.
 
 | Elemento | Tipo | Comportamiento |
 | --- | --- | --- |
-| Logotipo "Boletas" | marca | Identifica la aplicación |
+| Panel visual | imagen de fondo | Foto de boletas de concierto con velo oscuro; sostiene la marca sin competir con el formulario |
+| Titular de marca | texto | `La próxima noche empieza acá.` con la segunda frase en acento; refuerza el motivo de las boletas |
+| Logotipo "Boletas" | marca | Identifica la aplicación, dentro de la tarjeta del formulario |
 | Título `Iniciar sesión` | encabezado | — |
 | Campo `Usuario` | texto | Foco inicial; autocompletado del navegador habilitado |
 | Campo `Contraseña` | contraseña | Los caracteres no se muestran |
@@ -36,6 +38,18 @@ y la contraseña queda seleccionada para volver a escribir.
 
 **Campos vacíos:** el mensaje es `Usuario y contraseña son obligatorios` y el
 foco pasa al primer campo vacío. No se envía nada al servidor.
+
+**Composición:** en escritorio la pantalla se divide en dos paneles. A la
+izquierda va la fotografía de boletas y el titular de marca; a la derecha, la
+tarjeta con el formulario, que mantiene su propia superficie sólida para no
+depender del brillo de la imagen. El corte entre ambos paneles se marca con una
+línea punteada en acento, como la perforación de un boleto.
+
+**Pantallas angostas (menos de 860 px):** la fotografía pasa a ser el fondo de
+toda la pantalla, el formulario queda en primer plano sobre una tarjeta con
+desenfoque y el titular de marca se reduce a la línea superior, anclada al pie.
+El campo de usuario conserva el foco inicial y los controles mantienen un área
+táctil cómoda.
 
 ## RI-02 — Barra superior y pestañas
 

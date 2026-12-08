@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema de diseño — Boletas</title>
+    <style>
+      :root {
+        --bg: #0b0d17;
+        --bg-soft: #121627;
+        --surface: #161b2e;
+        --surface-raised: #1d2439;
+        --border: #2a3350;
+        --text: #eef1f8;
+        --muted: #9aa5c0;
+        --accent: #f4c95d;
+        --accent-strong: #ffd979;
+        --accent-ink: #241c00;
+        --danger: #ff6b81;
+        --danger-soft: #3a1522;
+        --ok: #46d39a;
+        --ok-soft: #10322a;
+        --radius: 14px;
+        --radius-sm: 9px;
+        --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+        --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --font-display: Georgia, "Times New Roman", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 48px 72px;
+        background: radial-gradient(1200px 600px at 15% -10%, #1c2445 0%, var(--bg) 55%);
+        color: var(--text);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0 0 0.35em;
+        line-height: 1.2;
+      }
+
+      h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 3vw, 2.1rem);
+        font-weight: 600;
+      }
+
+      h2 {
+        font-size: 1.2rem;
+      }
+
+      h3 {
+        font-size: 0.95rem;
+      }
+
+      p {
+        margin: 0 0 0.6em;
+      }
+
+      .muted {
+        color: var(--muted);
+      }
+
+      .small {
+        font-size: 0.85rem;
+      }
+
+      header.page-head {
+        max-width: 1344px;
+        margin: 0 auto 2.25rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.6rem;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      main {
+        display: grid;
+        gap: 1.5rem;
+        max-width: 1344px;
+        margin: 0 auto;
+      }
+
+      section {
+        padding: 1.5rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+      }
+
+      section > h2 {
+        margin-bottom: 1.1rem;
+        padding-bottom: 0.6rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      /* Swatches */
+      .swatch {
+        padding: 0.75rem;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+      }
+
+      .swatch-chip {
+        height: 44px;
+        margin-bottom: 0.55rem;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 7px;
+      }
+
+      .swatch-name {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.78rem;
+      }
+
+      .swatch-value {
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      /* Escala tipográfica */
+      .type-row {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 1rem;
+        align-items: baseline;
+        padding: 0.7rem 0;
+        border-bottom: 1px solid rgba(42, 51, 80, 0.6);
+      }
+
+      .type-row:last-child {
+        border-bottom: none;
+      }
+
+      .type-label {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      /* Espaciado y radios */
+      .space-bar {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.55rem;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .space-bar span:first-child {
+        width: 190px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      .space-bar i {
+        display: block;
+        height: 14px;
+        background: rgba(244, 201, 93, 0.35);
+        border-left: 2px solid var(--accent);
+        border-radius: 2px;
+      }
+
+      .radius-box {
+        display: grid;
+        place-items: center;
+        height: 84px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.78rem;
+      }
+
+      .shadow-box {
+        display: grid;
+        place-items: center;
+        height: 96px;
+        background: var(--surface-raised);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      /* Componentes */
+      label.field-label {
+        display: block;
+        margin-bottom: 0.35rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      input[type="text"],
+      input[type="password"],
+      select {
+        width: 100%;
+        padding: 0.7rem 0.85rem;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        color: var(--text);
+        font: inherit;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(244, 201, 93, 0.18);
+      }
+
+      .is-invalid {
+        border-color: var(--danger) !important;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        border-radius: var(--radius-sm);
+        font: inherit;
+        transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease,
+          border-color 0.15s ease;
+      }
+
+      button:active:not(:disabled) {
+        transform: translateY(1px);
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+
+      .btn-primary {
+        width: 100%;
+        padding: 0.8rem 1rem;
+        background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+        color: var(--accent-ink);
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        filter: brightness(1.06);
+      }
+
+      .btn-buy {
+        padding: 0.6rem 1.1rem;
+        background: rgba(244, 201, 93, 0.14);
+        border: 1px solid var(--accent);
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .btn-buy:hover {
+        background: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .error,
+      .success {
+        margin: 0 0 0.75rem;
+        padding: 0.65rem 0.8rem;
+        border-radius: var(--radius-sm);
+        border-left-width: 4px;
+        border-left-style: solid;
+        font-size: 0.9rem;
+      }
+
+      .error {
+        background: var(--danger-soft);
+        border: 1px solid var(--danger);
+        border-left-width: 4px;
+        color: #ffd9df;
+      }
+
+      .success {
+        background: var(--ok-soft);
+        border: 1px solid var(--ok);
+        border-left-width: 4px;
+        color: #c9ffe9;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 0.1rem 0.5rem;
+        background: rgba(244, 201, 93, 0.14);
+        border-radius: 999px;
+        color: var(--accent);
+        font-size: 0.78rem;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 0.25rem;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+
+      .tab {
+        padding: 0.9rem 1.15rem;
+        background: transparent;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 0.95rem;
+        border-radius: 0;
+        border-bottom: 3px solid transparent;
+      }
+
+      .tab:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .tab[aria-selected="true"] {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+        background: rgba(244, 201, 93, 0.07);
+      }
+
+      .payment-option {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        padding: 0.65rem 0.8rem;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        margin-bottom: 0.5rem;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+
+      .payment-option:hover {
+        border-color: var(--accent);
+      }
+
+      .payment-option.is-disabled {
+        opacity: 0.45;
+      }
+
+      .card {
+        padding: 1.5rem;
+        background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+
+      thead th {
+        padding: 0.6rem 0.65rem;
+        background: var(--surface-raised);
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+        text-align: left;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      tbody td {
+        padding: 0.6rem 0.65rem;
+        border-bottom: 1px solid rgba(42, 51, 80, 0.6);
+        vertical-align: top;
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .amount {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+      }
+
+      /* Movimiento */
+      .motion-demo {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      .motion-track {
+        width: 100%;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: var(--bg-soft);
+        padding: 0.75rem;
+      }
+
+      .motion-puck {
+        width: 42px;
+        height: 42px;
+        border-radius: var(--radius-sm);
+        background: linear-gradient(180deg, var(--accent-strong), var(--accent));
+      }
+
+      .motion-track.is-moving .motion-puck {
+        transform: translateX(calc(100% * 6));
+      }
+
+      .motion-puck {
+        transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .motion-note {
+        color: var(--muted);
+        font-size: 0.8rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+
+        .motion-track.is-moving .motion-puck {
+          transform: none;
+        }
+      }
+
+      @media (max-width: 900px) {
+        body {
+          padding: 24px 20px 48px;
+        }
+
+        .cols-2,
+        .cols-3,
+        .cols-4 {
+          grid-template-columns: 1fr;
+        }
+
+        .type-row,
+        .space-bar {
+          grid-template-columns: 1fr;
+        }
+
+        .space-bar span:first-child,
+        .type-label {
+          width: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="page-head">
+      <p class="eyebrow">Boletas · sistema de diseño</p>
+      <h1>Tokens y componentes del proyecto</h1>
+      <p class="muted">
+        Capturado de <code>public/css/styles.css</code>. Todos los valores existen en esa hoja; no hay
+        tokens inventados.
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="colors-title">
+        <h2 id="colors-title">Colores</h2>
+        <div class="grid cols-4">
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #0b0d17"></div>
+            <div class="swatch-name">--bg</div>
+            <div class="swatch-value">#0b0d17</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #121627"></div>
+            <div class="swatch-name">--bg-soft</div>
+            <div class="swatch-value">#121627</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #161b2e"></div>
+            <div class="swatch-name">--surface</div>
+            <div class="swatch-value">#161b2e</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #1d2439"></div>
+            <div class="swatch-name">--surface-raised</div>
+            <div class="swatch-value">#1d2439</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #2a3350"></div>
+            <div class="swatch-name">--border</div>
+            <div class="swatch-value">#2a3350</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #eef1f8"></div>
+            <div class="swatch-name">--text</div>
+            <div class="swatch-value">#eef1f8</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #9aa5c0"></div>
+            <div class="swatch-name">--muted</div>
+            <div class="swatch-value">#9aa5c0</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #f4c95d"></div>
+            <div class="swatch-name">--accent</div>
+            <div class="swatch-value">#f4c95d</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #ffd979"></div>
+            <div class="swatch-name">--accent-strong</div>
+            <div class="swatch-value">#ffd979</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #241c00"></div>
+            <div class="swatch-name">--accent-ink</div>
+            <div class="swatch-value">#241c00</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #ff6b81"></div>
+            <div class="swatch-name">--danger</div>
+            <div class="swatch-value">#ff6b81</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #3a1522"></div>
+            <div class="swatch-name">--danger-soft</div>
+            <div class="swatch-value">#3a1522</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #46d39a"></div>
+            <div class="swatch-name">--ok</div>
+            <div class="swatch-value">#46d39a</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #10322a"></div>
+            <div class="swatch-name">--ok-soft</div>
+            <div class="swatch-value">#10322a</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #b8862b"></div>
+            <div class="swatch-name">fin de degradado de marca</div>
+            <div class="swatch-value">#b8862b</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-chip" style="background: #1c2445"></div>
+            <div class="swatch-name">inicio del radial del fondo</div>
+            <div class="swatch-value">#1c2445</div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="type-title">
+        <h2 id="type-title">Tipografía</h2>
+        <div class="type-row">
+          <span class="type-label">h1 · clamp(1.6rem,3vw,2.1rem)</span>
+          <span style="font-family: var(--font-display); font-size: 2.1rem; font-weight: 600"
+            >Próximos conciertos</span
+          >
+        </div>
+        <div class="type-row">
+          <span class="type-label">h2 · 1.2rem</span>
+          <span style="font-size: 1.2rem">Compras registradas</span>
+        </div>
+        <div class="type-row">
+          <span class="type-label">.slide-title · clamp(1.25rem,2.6vw,1.8rem)</span>
+          <span style="font-family: var(--font-display); font-size: 1.8rem"
+            >Noche de Rock Sinfónico</span
+          >
+        </div>
+        <div class="type-row">
+          <span class="type-label">body · 16px / 1.5</span>
+          <span>El operario registra la compra y el total lo calcula el servidor.</span>
+        </div>
+        <div class="type-row">
+          <span class="type-label">.small · 0.85rem</span>
+          <span class="small">Conciertos con fechas próximas.</span>
+        </div>
+        <div class="type-row">
+          <span class="type-label">label · 0.85rem · mayúsculas</span>
+          <span class="field-label" style="display: inline">Primer apellido</span>
+        </div>
+        <div class="type-row">
+          <span class="type-label">.badge · 0.78rem</span>
+          <span class="badge">Tarjeta débito</span>
+        </div>
+        <div class="type-row">
+          <span class="type-label">thead th · 0.72rem</span>
+          <span style="font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase"
+            >Cédula</span
+          >
+        </div>
+      </section>
+
+      <section aria-labelledby="space-title">
+        <h2 id="space-title">Espaciado, radios y sombras</h2>
+        <div class="grid cols-2">
+          <div>
+            <h3 class="small muted">Retícula de 0.25rem</h3>
+            <div class="space-bar"><span>0.25rem</span><i style="width: 4px"></i></div>
+            <div class="space-bar"><span>0.5rem</span><i style="width: 8px"></i></div>
+            <div class="space-bar"><span>0.75rem</span><i style="width: 12px"></i></div>
+            <div class="space-bar"><span>1rem</span><i style="width: 16px"></i></div>
+            <div class="space-bar"><span>1.5rem</span><i style="width: 24px"></i></div>
+            <div class="space-bar"><span>2.25rem</span><i style="width: 36px"></i></div>
+          </div>
+          <div>
+            <h3 class="small muted">Radios</h3>
+            <div class="grid cols-3">
+              <div class="radius-box" style="border-radius: 9px">--radius-sm 9px</div>
+              <div class="radius-box" style="border-radius: 14px">--radius 14px</div>
+              <div class="radius-box" style="border-radius: 999px">999px</div>
+            </div>
+            <h3 class="small muted" style="margin-top: 1.25rem">Sombra</h3>
+            <div class="shadow-box">--shadow 0 18px 48px rgba(0,0,0,.45)</div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="motion-title">
+        <h2 id="motion-title">Movimiento</h2>
+        <p class="muted small">
+          Carrusel a 0.45s con <code>cubic-bezier(0.4, 0, 0.2, 1)</code>. Hover y foco a 0.15s,
+          presión de botón a 0.1s, entrada de panel a 0.25s. Con
+          <code>prefers-reduced-motion</code> no hay desplazamiento.
+        </p>
+        <div class="motion-track" id="motion-track">
+          <div class="motion-puck"></div>
+        </div>
+        <div class="motion-demo" style="margin-top: 0.75rem">
+          <button
+            type="button"
+            class="btn-buy"
+            id="motion-toggle"
+            aria-controls="motion-track"
+            aria-pressed="false"
+          >
+            Probar movimiento
+          </button>
+          <span class="motion-note">0.45s · cubic-bezier(0.4, 0, 0.2, 1)</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="components-title">
+        <h2 id="components-title">Componentes</h2>
+        <div class="grid cols-2">
+          <div>
+            <h3 class="small muted">Campos y botón principal</h3>
+            <div style="margin-bottom: 1rem">
+              <label class="field-label" for="demo-user">Usuario</label>
+              <input id="demo-user" type="text" value="Operario" />
+            </div>
+            <div style="margin-bottom: 1rem">
+              <label class="field-label" for="demo-invalid">Contraseña (inválida)</label>
+              <input id="demo-invalid" class="is-invalid" type="password" value="1234" />
+            </div>
+            <div style="margin-bottom: 1rem">
+              <label class="field-label" for="demo-select">Evento</label>
+              <select id="demo-select">
+                <option>Noche de Rock Sinfónico — Arena Central</option>
+                <option>Festival del Pacífico — Estadio del Norte</option>
+              </select>
+            </div>
+            <button type="button" class="btn-primary">Ingresar</button>
+            <div style="margin-top: 0.75rem">
+              <button type="button" class="btn-primary" disabled>Registrar compra</button>
+            </div>
+          </div>
+          <div>
+            <h3 class="small muted">Mensajes y pestañas</h3>
+            <p class="error" role="alert">Usuario o contraseña incorrectos</p>
+            <p class="success" role="status">
+              Compra registrada: 2 boleta(s) para Noche de Rock Sinfónico.
+            </p>
+            <div class="tabs" role="tablist" aria-label="Demostración de pestañas">
+              <button type="button" class="tab" role="tab" aria-selected="true">Eventos</button>
+              <button type="button" class="tab" role="tab" aria-selected="false">
+                Comprar boletas
+              </button>
+              <button type="button" class="tab" role="tab" aria-selected="false">
+                Cerrar sesión
+              </button>
+            </div>
+            <h3 class="small muted" style="margin-top: 1.25rem">Opciones de pago</h3>
+            <div class="payment-option">
+              <input type="radio" name="demo-pay" id="pay-a" checked />
+              <label for="pay-a" style="margin: 0; text-transform: none; color: var(--text)"
+                >Tarjeta débito</label
+              >
+            </div>
+            <div class="payment-option is-disabled">
+              <input type="radio" name="demo-pay" id="pay-b" disabled />
+              <label for="pay-b" style="margin: 0; text-transform: none">Punto de venta en físico</label>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="small muted" style="margin-top: 1.5rem">Tarjeta y tabla</h3>
+        <div class="grid cols-2">
+          <div class="card">
+            <h2 style="font-family: var(--font-display); font-size: 1.4rem">Datos de la compra</h2>
+            <p class="muted small">
+              Superficie con degradado de <code>--surface-raised</code> a <code>--surface</code>,
+              borde <code>--border</code> y radio <code>--radius</code>.
+            </p>
+            <span class="badge">0.78rem · acento al 14%</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <caption class="muted small" style="text-align: left; padding: 0.5rem 0.65rem">
+                Compras registradas
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Cédula</th>
+                  <th scope="col">Pago</th>
+                  <th scope="col" class="amount">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Lucía Pérez</td>
+                  <td>55554444</td>
+                  <td><span class="badge">Tarjeta débito</span></td>
+                  <td class="amount">$ 2.400</td>
+                </tr>
+                <tr>
+                  <td>Mateo Ruiz</td>
+                  <td>77778888</td>
+                  <td><span class="badge">Tarjeta de crédito</span></td>
+                  <td class="amount">$ 1.500</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="states-title">
+        <h2 id="states-title">Estados obligatorios</h2>
+        <p class="muted small">
+          Todo control muestra reposo, hover, foco de teclado visible, deshabilitado y seleccionado.
+          El color nunca es la única señal de un estado.
+        </p>
+        <div class="payment-option">
+          <input type="checkbox" id="state-check" checked />
+          <label for="state-check" style="margin: 0; text-transform: none">Seleccionado con texto</label>
+        </div>
+        <div class="payment-option is-disabled">
+          <input type="checkbox" id="state-check-2" disabled />
+          <label for="state-check-2" style="margin: 0; text-transform: none"
+            >Deshabilitado (se explica el motivo en la interfaz)</label
+          >
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var track = document.getElementById('motion-track');
+        var toggle = document.getElementById('motion-toggle');
+        if (!track || !toggle) return;
+
+        toggle.addEventListener('click', function () {
+          var moving = track.classList.toggle('is-moving');
+          toggle.setAttribute('aria-pressed', moving ? 'true' : 'false');
+        });
+      })();
+    </script>
+  </body>
+</html>
