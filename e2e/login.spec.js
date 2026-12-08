@@ -51,20 +51,11 @@ test.describe('Login en el navegador', () => {
     await expect(page).toHaveURL(/\/(index\.html)?$/);
   });
 
-test('la ayuda de contraseña se despliega en el lugar', async ({ page }) => {
+  test('no muestra la opción de contraseña olvidada ni un control de ayuda muerto', async ({ page }) => {
     await page.goto('/');
 
-    const ayuda = page.locator('#login-help');
-    await expect(ayuda).toBeHidden();
-
-    const boton = page.getByRole('button', { name: '¿Olvidaste la contraseña?' });
-    await expect(boton).toHaveAttribute('aria-expanded', 'false');
-
-    await boton.click();
-
-    await expect(ayuda).toBeVisible();
-    await expect(ayuda).toContainText('responsable del sistema');
-    await expect(boton).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('button', { name: '¿Olvidaste la contraseña?' })).toHaveCount(0);
+    await expect(page.locator('#login-help')).toHaveCount(0);
   });
 
   test('Recordarme deja una sesión de 30 días en el navegador', async ({ page, context }) => {

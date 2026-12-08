@@ -16,7 +16,11 @@ Describe qué ve y qué puede hacer el operario en pantalla.
 | Pantalla | Archivo | Requisito de origen |
 | --- | --- | --- |
 | Ventana 1 — Login | `public/index.html` | S1 |
+| Pantalla de autorregistro | `public/register.html` | S8, S8a |
 | Ventana 2 — Ventana principal | `public/app.html` | S2, S3, S4 |
+
+Desde el pie del login, el enlace `Crear una` abre el autorregistro. Al terminar,
+la pantalla vuelve al login con una confirmación y la persona inicia sesión.
 
 ## RI-01 — Ventana de login
 
@@ -26,7 +30,9 @@ icono sólido a la derecha. Al enfocar, la línea pasa al color de acento y se
 duplica en grosor, de modo que el foco de teclado sigue siendo visible sin caja.
 
 **Jerarquía:** título centrado en negrita con una sans-serif geométrica,
-subtítulo centrado y controles auxiliares compactos entre los campos y el botón.
+subtítulo centrado y el control compacto `Recordarme` entre los campos y el botón.
+La opción `¿Olvidaste la contraseña?` no se muestra porque la aplicación no tiene
+un flujo de recuperación implementado.
 
 | Elemento | Tipo | Comportamiento |
 | --- | --- | --- |
@@ -37,10 +43,10 @@ subtítulo centrado y controles auxiliares compactos entre los campos y el botó
 | Campo `Usuario` | texto, línea inferior | Foco inicial; etiqueta arriba a la izquierda e icono sólido de persona a la derecha |
 | Campo `Contraseña` | contraseña, línea inferior | Los caracteres no se muestran; icono sólido de candado a la derecha |
 | Control `Recordarme` | casilla | Extiende la sesión a 30 días; sin marcar, vence con la jornada (8 horas) |
-| Ayuda `¿Olvidaste la contraseña?` | botón de texto | Despliega en el lugar la indicación de pedir el restablecimiento al responsable del sistema |
 | Botón `Ingresar` | envío | Ancho completo, esquinas apenas redondeadas; durante el envío se deshabilita y muestra `Ingresando…` |
 | Mensaje de error | alerta | Aparece sobre el botón, con borde y color de error; los campos vacíos quedan marcados |
-| Pie de la tarjeta | texto | `Acceso exclusivo para operarios`, con `administrador` en negrita |
+| Confirmación de cuenta creada | estado | Aviso verde con `role="status"`: `Cuenta creada. Iniciá sesión con tu nuevo usuario.` |
+| Pie de la tarjeta | enlace | `¿No tenés cuenta? Crear una`, con `Crear una` en negrita y enlace a `register.html` |
 
 **Comportamiento:** con credenciales correctas, la segunda ventana se abre
 automáticamente, sin pasos intermedios. Con credenciales incorrectas, el
@@ -154,6 +160,33 @@ No muestra panel: al hacer clic destruye la sesión del servidor y vuelve a la
 ventana de login. Después de cerrar sesión, escribir la dirección de la ventana
 principal en el navegador devuelve al login.
 
+## RI-06 — Pantalla de autorregistro
+
+Reutiliza la composición del login: fotografía de boletas a pantalla completa,
+dos columnas con separador punteado, tarjeta de vidrio, marca y título centrado
+en negrita. Los campos usan línea inferior sólida e iconos de persona y candado;
+no agrega fuentes, imágenes ni recursos remotos.
+
+| Elemento | Tipo | Comportamiento |
+| --- | --- | --- |
+| Título `Crear cuenta` | encabezado | Identifica el alta pública de operarios |
+| Campo `Usuario` | texto | Entre 3 y 32 caracteres; admite letras, números, punto, guion y guion bajo |
+| Campo `Contraseña` | contraseña | Mínimo 8 caracteres; no se muestra el contenido |
+| Campo `Repetir contraseña` | contraseña | Debe coincidir con la contraseña antes de enviar |
+| Botón `Crear cuenta` | envío | Ancho completo; durante el alta se deshabilita y muestra `Creando cuenta…` |
+| Mensaje de error | alerta | Usa el mismo estilo rojo del login y muestra el mensaje del servidor |
+| Enlace `Iniciar sesión` | navegación | Vuelve al login si la persona ya tiene cuenta |
+
+Las contraseñas distintas muestran `Las contraseñas no coinciden` y marcan la
+confirmación como inválida sin enviar el formulario. Una contraseña corta muestra
+`La contraseña debe tener al menos 8 caracteres`. Tras un alta correcta se abre
+`/index.html?registered=1`, donde el aviso verde con `role="status"` confirma la
+creación; la cuenta no queda autenticada automáticamente.
+
+**Privacidad:** la decisión S8a otorga acceso inmediato a todas las compras y
+cédulas a cualquier cuenta creada desde esta pantalla. Es un riesgo aceptado para
+este caso de estudio, no una configuración recomendada para exposición pública.
+
 ## Requisitos visuales
 
 | Aspecto | Decisión |
@@ -186,3 +219,4 @@ principal en el navegador devuelve al login.
 | Autenticado | Credenciales correctas | Se abre la ventana principal |
 | Rechazado | Credenciales incorrectas | Mensaje de error; sigue en el login |
 | Incompleto | Campos vacíos | Mensaje de campos obligatorios; sigue en el login |
+| Cuenta creada | Autorregistro correcto | Aviso verde de confirmación; sigue pidiendo credenciales |

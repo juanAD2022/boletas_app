@@ -394,7 +394,7 @@ button:disabled {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 0.6rem;
   margin: 0.4rem 0 1.15rem;
 }
@@ -447,30 +447,6 @@ button:disabled {
   outline-offset: 2px;
 }
 
-.link-button {
-  padding: 0;
-  background: none;
-  border: none;
-  color: var(--muted);
-  font-size: 0.8rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.link-button:hover {
-  color: var(--accent);
-}
-
-.login-help {
-  margin: 0 0 1rem;
-  padding: 0.6rem 0.7rem;
-  background: rgba(11, 13, 23, 0.55);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: 0.78rem;
-}
-
 /* Botón rectangular de ancho completo con esquinas apenas redondeadas. */
 .login-card .btn-primary {
   border-radius: 6px;
@@ -486,6 +462,22 @@ button:disabled {
 .login-foot strong {
   color: var(--text);
   font-weight: 700;
+}
+
+.login-foot a {
+  color: var(--text);
+  text-decoration-color: rgba(244, 201, 93, 0.55);
+  text-underline-offset: 3px;
+}
+
+.login-foot a:hover {
+  color: var(--accent);
+}
+
+.login-foot a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 
 /* Los campos mantienen una superficie propia: dentro de un contenedor

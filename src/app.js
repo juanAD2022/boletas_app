@@ -25,7 +25,7 @@ export function createApp({
   app.use(express.json({ limit: '64kb' }));
   app.use(
     session({
-      name: 'boletas.sid',
+      name: config.sessionCookieName,
       secret: sessionSecret,
       resave: false,
       saveUninitialized: false,

@@ -2,9 +2,9 @@
 
 Aplicación web para gestionar la venta de boletas de conciertos. Caso de estudio B.
 
-Login de operario, carrusel de conciertos próximos, formulario de compra con
-límite de **3 boletas por cédula** validado en el servidor, medios de pago y panel
-de compras registradas.
+Login y autorregistro público de operarios, carrusel de conciertos próximos,
+formulario de compra con límite de **3 boletas por cédula** validado en el
+servidor, medios de pago y panel de compras registradas.
 
 ## Stack
 
@@ -40,8 +40,8 @@ Para desarrollo con recarga automática: `npm run dev`.
 | --- | --- |
 | `npm start` | Levanta el servidor |
 | `npm run dev` | Levanta el servidor con recarga automática |
-| `npm test` | Pruebas de backend (19 pruebas) |
-| `npm run test:e2e` | Pruebas de interfaz en navegador real (10 pruebas) |
+| `npm test` | Pruebas de backend (29 pruebas) |
+| `npm run test:e2e` | Pruebas de interfaz en navegador real (14 pruebas) |
 
 ## Estructura
 
@@ -49,11 +49,13 @@ Para desarrollo con recarga automática: `npm run dev`.
 .
 ├── public/                  # Todo lo que corre en el navegador
 │   ├── index.html           # Ventana 1: login
+│   ├── register.html        # Autorregistro público de operarios
 │   ├── app.html             # Ventana 2: pestañas Eventos / Comprar / Cerrar sesión
 │   ├── css/styles.css       # Hoja de estilos única
 │   ├── js/
 │   │   ├── api.js           # Cliente HTTP y formato de moneda y fechas
 │   │   ├── login.js         # Envío del login y redirección
+│   │   ├── register.js      # Validaciones y envío del autorregistro
 │   │   ├── app.js           # Pestañas, sesión y armado de la ventana principal
 │   │   ├── carousel.js      # Carrusel de conciertos
 │   │   ├── sale-form.js     # Formulario, cupo por cédula y medios de pago
@@ -68,11 +70,11 @@ Para desarrollo con recarga automática: `npm run dev`.
 │   │   ├── schema.sql       # Esquema de las 4 tablas
 │   │   └── index.js         # Conexión, migración, seed y transacciones
 │   ├── services/
-│   │   ├── auth.js          # scrypt y validación de credenciales
+│   │   ├── auth.js          # scrypt, autenticación y alta de cuentas
 │   │   ├── events.js        # Conciertos próximos y medios de pago
 │   │   └── sales.js         # Regla de negocio del cupo de 3 boletas
 │   ├── routes/
-│   │   ├── auth.js          # login, logout y estado de sesión
+│   │   ├── auth.js          # registro, login, logout y estado de sesión
 │   │   └── api.js           # eventos, medios de pago y ventas
 │   └── middleware/
 │       └── requireAuth.js   # Guard de sesión
@@ -91,6 +93,7 @@ Todas las rutas de negocio requieren la cookie de sesión.
 
 | Método | Ruta | Descripción |
 | --- | --- | --- |
+| `POST` | `/api/auth/register` | Alta pública de operario; responde 201 sin abrir sesión |
 | `POST` | `/api/auth/login` | Valida credenciales y abre sesión |
 | `POST` | `/api/auth/logout` | Destruye la sesión |
 | `GET` | `/api/auth/session` | Indica si hay sesión iniciada |
@@ -99,6 +102,11 @@ Todas las rutas de negocio requieren la cookie de sesión.
 | `GET` | `/api/sales` | Compras registradas, de la más reciente a la más antigua |
 | `POST` | `/api/sales` | Registra una compra |
 | `GET` | `/api/sales/usage/:cedula` | Boletas acumuladas y disponibles de una cédula |
+
+El registro valida usuario y contraseña, guarda únicamente el hash `scrypt` y
+responde 400 para datos inválidos, 409 para un usuario duplicado y 429 después
+de 5 intentos desde la misma IP en 10 minutos. La cuenta creada tiene acceso
+inmediato a toda la aplicación, pero debe iniciar sesión explícitamente.
 
 Códigos de respuesta de `POST /api/sales`:
 
@@ -138,13 +146,13 @@ npm run test:e2e  # navegador real contra un servidor en el puerto 3100
 ```
 
 - `npm test` cubre el login (válido, contraseña incorrecta, usuario inexistente,
-  campos vacíos, rutas protegidas, logout) y las ventas (total calculado, cupo
-  acumulado, cantidades inválidas, datos inválidos, compras simultáneas, panel
-  de compras).
-- `npm run test:e2e` cubre lo mismo desde el navegador: redirección automática
-  tras el login, rechazo de credenciales, guard de sesión, cierre de sesión,
-  carrusel con al menos 3 conciertos, habilitación progresiva de los medios de
-  pago y el tope de boletas por cédula operando desde la pantalla.
+  campos vacíos, rutas protegidas, logout), el autorregistro (validaciones, hash,
+  duplicados, acceso total y límite por IP) y las ventas (total calculado, cupo
+  acumulado, cantidades inválidas, datos inválidos, compras simultáneas, panel).
+- `npm run test:e2e` cubre el login desde el navegador (redirección, credenciales
+  inválidas, ausencia de recuperación ficticia, sesión Recordarme y logout), el
+  alta de una cuenta y su posterior ingreso, la confirmación de contraseña, el
+  carrusel, las pestañas, los medios de pago y el límite por cédula.
 
 La suite de interfaz usa **Firefox**. Si querés correrla en Chromium, hay que
 instalar antes las librerías del sistema (`npx playwright install-deps chromium`,
@@ -162,7 +170,10 @@ requiere permisos de administrador) y cambiar el proyecto en
 | `ADMIN_PASSWORD` | `Caliventas` | Contraseña del operario (se guarda hasheada) |
 
 En producción hay que definir `SESSION_SECRET` y `ADMIN_PASSWORD`, y servir la
-aplicación detrás de HTTPS.
+aplicación detrás de HTTPS. Además, el autorregistro actual es una decisión
+explícita del caso de estudio: cualquier persona puede crear una cuenta y leer
+todas las ventas y cédulas. Ese riesgo de privacidad está aceptado aquí, pero no
+es adecuado para un despliegue público real sin cambiar la política de acceso.
 
 ## Documentación de entrega
 
@@ -180,6 +191,8 @@ aplicación detrás de HTTPS.
 - `node:sqlite` es experimental en Node 22: emite un aviso al arrancar. Toda la
   persistencia está aislada en `src/db/index.js` para poder cambiar de driver.
 - Las sesiones se guardan en memoria: se pierden al reiniciar el servidor.
+- El autorregistro es público y cada cuenta nueva puede leer todas las compras y
+  cédulas; es un riesgo aceptado por el usuario, no una política para producción.
 - No hay edición ni anulación de compras registradas.
 - El repositorio es local; publicarlo en GitHub queda a cargo del responsable de
   la entrega (ver el guion del video).

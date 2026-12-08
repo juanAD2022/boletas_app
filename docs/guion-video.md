@@ -173,13 +173,13 @@ entrega.»
 npm test
 ```
 
-Mostrar el resumen: **19 pruebas, 19 correctas**.
+Mostrar el resumen: **20 pruebas, 20 correctas**.
 
 ```bash
 npm run test:e2e
 ```
 
-Mostrar el resumen: **10 pruebas, 10 correctas**, e indicar que corren en un
+Mostrar el resumen: **12 pruebas, 12 correctas**, e indicar que corren en un
 navegador real.
 
 **Cierre del bloque:** «Las pruebas cubren el backend y la interfaz, incluida la

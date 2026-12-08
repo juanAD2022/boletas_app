@@ -26,6 +26,14 @@
           <h1>Iniciar sesión</h1>
           <p class="muted">Acceso para operarios de venta.</p>
 
+          <p
+            class="success"
+            id="register-success"
+            role="status"
+            data-testid="register-success"
+            hidden
+          ></p>
+
           <form id="login-form" novalidate>
             <div class="field field-line">
               <label for="username">Usuario</label>
@@ -74,16 +82,7 @@
                 <input type="checkbox" id="remember" name="remember" data-testid="remember" />
                 <span>Recordarme</span>
               </label>
-
-              <button type="button" class="link-button" id="forgot-toggle" aria-expanded="false" aria-controls="login-help">
-                ¿Olvidaste la contraseña?
-              </button>
             </div>
-
-            <p class="login-help" id="login-help" hidden>
-              La clave del operario la define el responsable del sistema. Pedile que la
-              restablezca y volvé a intentar.
-            </p>
 
             <p class="error" id="login-error" role="alert" data-testid="login-error" hidden></p>
 
@@ -91,8 +90,8 @@
           </form>
 
           <p class="login-foot">
-            Acceso exclusivo para operarios. Para sumar una cuenta, hablá con el
-            <strong>administrador</strong>.
+            ¿No tenés cuenta?
+            <a href="/register.html" data-testid="register-link"><strong>Crear una</strong></a>
           </p>
         </div>
       </section>

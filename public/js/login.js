@@ -2,13 +2,17 @@ import { api, ApiError } from './api.js';
 
 const form = document.querySelector('#login-form');
 const errorBox = document.querySelector('#login-error');
+const successBox = document.querySelector('#register-success');
 const usernameInput = document.querySelector('#username');
 const passwordInput = document.querySelector('#password');
 const rememberInput = document.querySelector('#remember');
-const forgotToggle = document.querySelector('#forgot-toggle');
-const helpBox = document.querySelector('#login-help');
 const submitButton = form.querySelector('button[type="submit"]');
 const submitLabel = submitButton.textContent;
+
+if (new URLSearchParams(window.location.search).get('registered') === '1') {
+  successBox.textContent = 'Cuenta creada. Iniciá sesión con tu nuevo usuario.';
+  successBox.hidden = false;
+}
 
 function showError(message) {
   errorBox.textContent = message;
@@ -24,13 +28,6 @@ function clearError() {
   usernameInput.removeAttribute('aria-invalid');
   passwordInput.removeAttribute('aria-invalid');
 }
-
-/** La ayuda de contraseña se despliega en el lugar: no hay autoservicio. */
-forgotToggle.addEventListener('click', () => {
-  const willOpen = helpBox.hidden;
-  helpBox.hidden = !willOpen;
-  forgotToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-});
 
 /**
  * Si ya hay una sesión activa, no tiene sentido pedir credenciales de nuevo:

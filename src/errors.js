@@ -1,3 +1,4 @@
+import { RegistrationError } from './services/auth.js';
 import { TicketLimitError, ValidationError } from './services/sales.js';
 
 /**
@@ -9,6 +10,14 @@ export function errorHandler(error, req, res, next) {
 
   if (error instanceof ValidationError) {
     return res.status(400).json({
+      error: error.message,
+      field: error.details?.field ?? null
+    });
+  }
+
+  if (error instanceof RegistrationError) {
+    const status = error.reason === 'duplicate' ? 409 : 400;
+    return res.status(status).json({
       error: error.message,
       field: error.details?.field ?? null
     });

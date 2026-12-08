@@ -8,7 +8,8 @@ Trazabilidad: cada requerimiento cita el spec de origen (`S#`, ver
 
 | Actor | Descripción | Acceso |
 | --- | --- | --- |
-| Operario | Empleado de la empresa que registra las ventas | Requiere sesión iniciada |
+| Operario | Cuenta que registra ventas y consulta todas las compras | Requiere sesión iniciada |
+| Visitante | Persona que crea una cuenta de operario mediante autorregistro | Accede únicamente al alta pública; después inicia sesión |
 | Cliente | Persona que compra boletas; sus datos los carga el operario | No accede al sistema |
 
 ## Módulo de acceso
@@ -122,6 +123,22 @@ Trazabilidad: cada requerimiento cita el spec de origen (`S#`, ver
 | **Descripción** | El total se calcula en el servidor como precio del evento por cantidad de boletas, y se muestra en pesos colombianos. |
 | **Verificación** | `test/sales.test.js` (`totalCents = priceCents * quantity`) |
 
+### RF-12 — Autorregistrar una cuenta de operario
+
+| | |
+| --- | --- |
+| **Origen** | S8, S8a |
+| **Descripción** | Cualquier visitante puede crear una cuenta desde el login, sin aprobación. La cuenta queda activa de inmediato con los mismos permisos que `Operario`, incluida la lectura de todas las compras y sus cédulas. |
+| **Entrada** | JSON `{ username, password }` en `POST /api/auth/register`, sin sesión previa |
+| **Validaciones** | usuario recortado de 3 a 32 caracteres, con letras, números, punto, guion o guion bajo; contraseña de al menos 8 caracteres |
+| **Salida correcta** | HTTP 201 `{ created: true, username }`, contraseña almacenada con `scrypt` y sin cookie de sesión; la persona inicia sesión deliberadamente después |
+| **Salidas incorrectas** | HTTP 400 con `field` para datos inválidos; HTTP 409 para usuario duplicado; HTTP 429 al superar 5 intentos por IP en 10 minutos |
+| **Verificación** | `test/register.test.js` y `e2e/register.spec.js` |
+
+**Riesgo de privacidad aceptado:** al ser público y otorgar acceso total, este alta
+permite que cualquier persona lea todas las ventas y las cédulas almacenadas. No
+es una política adecuada para un despliegue público real sin cambiar esa decisión.
+
 ## Resumen de trazabilidad
 
 | Spec | Requerimientos | Tests |
@@ -132,3 +149,4 @@ Trazabilidad: cada requerimiento cita el spec de origen (`S#`, ver
 | S3a | RF-07, RF-08 | `test/sales.test.js`, `e2e/app.spec.js` |
 | S4 | RF-03, RF-04 | `test/login.test.js`, `e2e/login.spec.js` |
 | S5 | RF-01 a RF-04 | `test/login.test.js`, `e2e/login.spec.js` |
+| S8, S8a | RF-12 | `test/register.test.js`, `e2e/register.spec.js` |

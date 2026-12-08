@@ -92,6 +92,10 @@ describe('Login', () => {
     const logout = await apiFetch(baseUrl, '/api/auth/logout', { method: 'POST', cookie });
     assert.equal(logout.status, 204);
 
+    // La cookie de sesión debe borrarse con su nombre real, no con otro.
+    const cookieDeBorrado = (logout.headers.getSetCookie?.() ?? []).join('; ');
+    assert.match(cookieDeBorrado, /boletas\.sid=;/);
+
     const sesion = await apiFetch(baseUrl, '/api/auth/session', { cookie });
     assert.deepEqual(await sesion.json(), { authenticated: false });
 

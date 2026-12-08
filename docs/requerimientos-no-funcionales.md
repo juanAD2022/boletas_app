@@ -36,7 +36,7 @@ Caso de estudio B. Documento de entrega del requisito 3.
 | --- | --- |
 | **Requisito** | La contraseña del operario no debe guardarse ni devolverse en claro. |
 | **Implementación** | hash `scrypt` con salt aleatorio de 16 bytes (`node:crypto`) y comparación de tiempo constante |
-| **Verificación** | `test/login.test.js` (la respuesta no contiene la contraseña) |
+| **Verificación** | `test/login.test.js` y `test/register.test.js` (las respuestas no contienen la contraseña; el alta persiste solo el hash) |
 
 ### RNF-05 — Sesión con cookie httpOnly
 
@@ -51,6 +51,14 @@ Caso de estudio B. Documento de entrega del requisito 3.
 | --- | --- |
 | **Requisito** | La base debe rechazar cantidades y referencias inválidas aunque la validación de la aplicación fallara. |
 | **Implementación** | `CHECK (quantity BETWEEN 1 AND 3)`, `CHECK (price_cents > 0)`, claves foráneas activas (`PRAGMA foreign_keys = ON`) y `NOT NULL` en las columnas obligatorias |
+
+### RNF-19 — Limitar los intentos de autorregistro
+
+| | |
+| --- | --- |
+| **Requisito** | Cada IP puede realizar como máximo 5 intentos de registro, exitosos o rechazados, dentro de una ventana de 10 minutos. |
+| **Implementación** | Mapa en memoria dentro de `createAuthRouter`; el estado pertenece a cada instancia de la aplicación y no se comparte entre tests o procesos. El sexto intento responde HTTP 429 con un mensaje en español. |
+| **Verificación** | `test/register.test.js` (cinco altas permitidas, sexto intento rechazado sin crear fila y segunda instancia sin contador heredado) |
 
 ## Integridad del negocio
 
@@ -156,4 +164,5 @@ Caso de estudio B. Documento de entrega del requisito 3.
 | `node:sqlite` es experimental en Node 22 | Aceptado | Emite `ExperimentalWarning` al arrancar; la API podría cambiar en versiones futuras | Toda la persistencia está aislada en `src/db/index.js`; migrar a `better-sqlite3` es cambiar un archivo |
 | Sesión en memoria (`MemoryStore`) | Aceptado | Las sesiones se pierden al reiniciar y no se comparten entre procesos | Suficiente para una sola ventanilla; para producción se cambia el store de `express-session` |
 | Credenciales por defecto | Aceptado | `Operario` / `Caliventas` quedan en el seed | Se sobreescriben con `ADMIN_USERNAME` y `ADMIN_PASSWORD` antes del primer arranque |
+| Autorregistro público con acceso total | Riesgo aceptado explícitamente (S8a, L14) | Cualquier persona puede crear una cuenta y leer todas las ventas y cédulas; expone datos personales | No apto para un despliegue público real sin cambiar la política de acceso; el límite de altas por IP reduce abuso automatizado, pero no restringe la lectura |
 | Servidor HTTP sin TLS | Aceptado | El tráfico no va cifrado | En despliegue real va detrás de un proxy con HTTPS y la cookie con `secure: true` |

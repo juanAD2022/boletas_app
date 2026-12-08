@@ -136,7 +136,6 @@ cambio de interfaz debe respetarlo aunque el proyecto todavía no lo haga.
 | Tabla | Cabecera sobre `--surface-raised` en mayúsculas `0.72rem`; filas separadas por `rgba(42, 51, 80, 0.6)`; hover al 2.5% de blanco; montos alineados a la derecha con `tabular-nums` |
 | `.field-line` | Campo minimalista: sin caja, sólo `border-bottom: 1px rgba(255,255,255,.32)`, radio 0 y fondo transparente (anula el fondo de input de la tarjeta); icono sólido de 17px al acento a la derecha; en foco la línea pasa al acento con `box-shadow: 0 1px 0 0` |
 | `.check` | Casilla oscura de 16px con `appearance: none`, borde blanco al 35%, fondo `rgba(11,13,23,.72)`; marcada en acento con tilde dibujada en `--accent-ink` |
-| `.link-button` | Acción de texto sin fondo, subrayada con `text-underline-offset: 3px`; en hover pasa al acento |
 | `.login-card .btn-primary` | Rectangular de ancho completo con `border-radius: 6px` |
 | `.login-foot` | Pie centrado a `0.78rem`; la palabra de acción interna va en negrita y color `--text` |
 
