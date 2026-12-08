@@ -170,44 +170,76 @@ button:disabled {
   font-size: 0.9rem;
 }
 
+/* --- Marca --------------------------------------------------------------- */
+
+/* Compartida por la tarjeta de login y la barra superior de la aplicación. */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(140deg, var(--accent), #b8862b);
+  color: var(--accent-ink);
+  font-size: 1rem;
+}
+
 /* --- Pantalla de login --------------------------------------------------- */
 
+/* La foto de boletas cubre toda la pantalla y el formulario flota encima como
+   un contenedor translúcido. El desenfoque necesita algo real detrás: por eso
+   la imagen ya no vive en un panel lateral, sino detrás de la tarjeta. */
 .login-body {
   padding: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: linear-gradient(rgba(11, 13, 23, 0.38), rgba(11, 13, 23, 0.5)),
+    radial-gradient(85% 75% at 18% 0%, rgba(28, 36, 69, 0.9) 0%, rgba(11, 13, 23, 0) 58%),
+    linear-gradient(180deg, rgba(11, 13, 23, 0.12) 0%, rgba(11, 13, 23, 0.72) 100%),
+    url("/img/boletos_fondo.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
 .login-layout {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(400px, 0.9fr);
+  grid-template-columns: minmax(0, 1fr) minmax(400px, 0.9fr);
   min-height: 100vh;
 }
 
-/* Panel visual: la foto de boletas sostiene la marca. El formulario vive sobre
-   una superficie propia, así el texto nunca depende del brillo de la imagen. */
+/* Columna de marca: sin fondo propio, para que se lea sobre la fotografía. */
 .login-visual {
   position: relative;
   display: flex;
   align-items: flex-end;
   padding: clamp(1.75rem, 4vw, 3.25rem);
-  background-image: linear-gradient(rgba(11, 13, 23, 0.42), rgba(11, 13, 23, 0.42)),
-    linear-gradient(180deg, rgba(11, 13, 23, 0.1) 0%, rgba(11, 13, 23, 0.7) 55%, rgba(11, 13, 23, 0.97) 100%),
-    url("/img/boletos_fondo.jpg");
-  background-size: cover;
-  background-position: center;
 }
 
-/* Perforación del boleto en el corte entre la foto y el formulario. */
+/* Perforación del boleto como separador entre la marca y el formulario. */
 .login-visual::after {
   content: "";
   position: absolute;
   top: 0;
-  right: -1px;
+  right: 0;
   bottom: 0;
   width: 2px;
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(244, 201, 93, 0.5) 0 10px,
+    rgba(244, 201, 93, 0.45) 0 10px,
     transparent 10px 22px
   );
 }
@@ -249,42 +281,69 @@ button:disabled {
   display: grid;
   place-items: center;
   padding: clamp(1.5rem, 4vw, 3rem);
-  background: radial-gradient(900px 500px at 80% -10%, #1c2445 0%, var(--bg) 60%);
 }
 
+/* Contenedor translúcido: fondo semitransparente, desenfoque marcado de lo que
+   queda detrás y sombra difusa exterior para despegarlo del paisaje. */
 .login-card {
   width: min(400px, 100%);
   padding: 2rem 1.85rem 1.85rem;
-  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
-  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(29, 36, 57, 0.7) 0%, rgba(20, 25, 42, 0.56) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 4px 18px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(26px) saturate(130%);
+  -webkit-backdrop-filter: blur(26px) saturate(130%);
 }
 
-/* En pantallas angostas la foto pasa a ser el fondo de toda la pantalla y el
-   formulario queda en primer plano sobre su propia superficie. */
+.login-card h1 {
+  margin-bottom: 0.2rem;
+}
+
+/* Sobre vidrio el texto secundario necesita un punto más de luz: el token
+   --muted está calibrado para superficies opacas. */
+.login-card .muted {
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+  font-size: 0.92rem;
+  color: #c3ccdf;
+}
+
+/* Los campos mantienen una superficie propia: dentro de un contenedor
+   desenfocado, el texto de entrada necesita contraste estable. */
+.login-card input {
+  background: rgba(18, 22, 39, 0.72);
+}
+
+/* Sin soporte de desenfoque, la tarjeta se vuelve opaca para no perder
+   legibilidad sobre la fotografía. */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .login-card {
+    background: linear-gradient(180deg, rgba(29, 36, 57, 0.97), rgba(22, 27, 46, 0.97));
+  }
+}
+
+/* En pantallas angostas el formulario ocupa el ancho y el contenedor sube su
+   opacidad: menos superficie para desenfocar, mismas garantías de lectura. */
 @media (max-width: 860px) {
   .login-layout {
     grid-template-columns: 1fr;
+    align-content: center;
   }
 
   .login-visual {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    /* La firma de marca queda al pie, debajo del formulario. */
-    padding: 1.75rem 1.5rem;
-    background-image: linear-gradient(rgba(11, 13, 23, 0.5), rgba(11, 13, 23, 0.5)),
-      linear-gradient(180deg, rgba(11, 13, 23, 0.35) 0%, rgba(11, 13, 23, 0.82) 60%, rgba(11, 13, 23, 0.94) 100%),
-      url("/img/boletos_fondo.jpg");
+    padding: 1.75rem 1.5rem 0;
+    align-items: flex-start;
   }
 
   .login-visual::after {
     display: none;
   }
 
-  /* En móvil sólo sobrevive la línea de marca: el titular competiría con el
-     formulario, que es el único trabajo de esta pantalla. */
+  /* Sólo sobrevive la línea de marca: el titular competiría con el formulario. */
   .login-headline,
   .login-visual-copy {
     display: none;
@@ -295,19 +354,14 @@ button:disabled {
   }
 
   .login-panel {
-    position: relative;
-    z-index: 1;
-    min-height: 100vh;
-    background: transparent;
+    min-height: 0;
+    padding: 1.5rem 1.5rem 2rem;
   }
 
   .login-card {
-    background: linear-gradient(
-      180deg,
-      rgba(29, 36, 57, 0.97),
-      rgba(22, 27, 46, 0.97)
-    );
-    backdrop-filter: blur(6px);
+    background: linear-gradient(180deg, rgba(29, 36, 57, 0.8) 0%, rgba(20, 25, 42, 0.72) 100%);
+    backdrop-filter: blur(20px) saturate(125%);
+    -webkit-backdrop-filter: blur(20px) saturate(125%);
   }
 }
 
@@ -316,39 +370,6 @@ button:disabled {
   .login-visual {
     transition: none;
   }
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
-  color: var(--accent);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-size: 0.78rem;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(140deg, var(--accent), #b8862b);
-  color: var(--accent-ink);
-  font-size: 1rem;
-}
-
-.login-card h1 {
-  margin-bottom: 0.2rem;
-}
-
-.login-card .muted {
-  margin-top: 0;
-  margin-bottom: 1.75rem;
-  font-size: 0.92rem;
 }
 
 /* --- Layout de la aplicación -------------------------------------------- */
