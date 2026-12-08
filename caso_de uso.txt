@@ -1,0 +1,9 @@
+Caso de estudio B
+Una empresa dedicada a la venta de boletas para conciertos requiere un desarrollo web, para gestionar las ventas. La interfaz debe tener una ventana de login, con Usuario Operario y contraseña Caliventas, si los datos son correctos se debe desplegar automáticamente una segunda ventana.
+La segunda ventana, debe tener 3 pestañas en la parte superior, la primera pestaña debe llamarse Eventos y al dar click debe mostrar un carrusel de imágenes con mínimo 3 conciertos para fechas próximas.
+La segunda pestaña, debe habilitar un formulario, donde el cliente pueda hacer la compra. El cliente debe registrar entonces el primer nombre, el primer apellido, debe poder seleccionar el evento, e indicar cuantas boletas desea comprar, por criterios internos de la organización por cedula registrada solo se pueden comprar 3 boletas. Al terminar el registro debe habilitarse una lista para escoger si las boletas serán canceladas con tarjeta debito, tarjeta de crédito o en un punto de venta en físico, la información de la compra debe pasar a un área.
+La última pestaña debe denominarse cerrar sesión, al dar Click direccionara de nuevo al login.
+Como desarrollador cumpla con los siguientes requisitos de entrega:
+1.	El desarrollo web debe tener una prueba automática para el Login.
+2.	El desarrollo web debe tener una arquitectura para separar responsabilidades (HTML,CSS,JS,Node, Test)
+3.	Se debe tener en un repositorio en GITHUB, los requerimientos funcionales, no funcionales, de dominio y de interfaz, además el proyecto debe estar cargado en esta herramienta ( realice un video para el cliente, donde le proyecte como se crea el repositorio, como se crean por lo menos 2 requerimientos y como se carga el proyecto )

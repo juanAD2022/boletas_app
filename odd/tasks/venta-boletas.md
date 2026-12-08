@@ -1,0 +1,69 @@
+# venta-boletas
+
+Feature: Web app de venta de boletas para conciertos (Caso de estudio B).
+Stack: Node 22 + Express + `node:sqlite` (sin dependencias de datos), frontend HTML/CSS/JS sin framework,
+tests con `node:test` (backend) y Playwright (UI del login).
+Entrega: proyecto local en git, documentos de requerimientos y guion de video.
+
+## Specs
+
+S1 — Login: "La interfaz debe tener una ventana de login, con Usuario Operario y contraseña Caliventas, si los datos son correctos se debe desplegar automáticamente una segunda ventana."
+
+S2 — Pestaña Eventos: "La segunda ventana, debe tener 3 pestañas en la parte superior, la primera pestaña debe llamarse Eventos y al dar click debe mostrar un carrusel de imágenes con mínimo 3 conciertos para fechas próximas."
+
+S3 — Pestaña de compra: "La segunda pestaña, debe habilitar un formulario, donde el cliente pueda hacer la compra. El cliente debe registrar entonces el primer nombre, el primer apellido, debe poder seleccionar el evento, e indicar cuantas boletas desea comprar, por criterios internos de la organización por cedula registrada solo se pueden comprar 3 boletas. Al terminar el registro debe habilitarse una lista para escoger si las boletas serán canceladas con tarjeta debito, tarjeta de crédito o en un punto de venta en físico, la información de la compra debe pasar a un área."
+
+S3a — Cédula (decisión del usuario): el formulario incluye el campo cédula; el backend acumula boletas por cédula y rechaza toda compra que supere 3 boletas en total (sumando compras anteriores). El límite se aplica en el servidor, nunca solo en el navegador.
+
+S4 — Cerrar sesión: "La última pestaña debe denominarse cerrar sesión, al dar Click direccionara de nuevo al login."
+
+S5 — Test del login: "El desarrollo web debe tener una prueba automática para el Login."
+
+S5a — Alcance del test (decisión del usuario): cubre el backend (credenciales válidas, contraseña incorrecta, campos vacíos, ruta protegida sin sesión) y además la UI del navegador (abrir login, escribir credenciales, verificar redirección). Playwright como dependencia de desarrollo.
+
+S6 — Arquitectura: "El desarrollo web debe tener una arquitectura para separar responsabilidades (HTML,CSS,JS,Node, Test)"
+
+S7 — Repositorio y documentos: "Se debe tener en un repositorio en GITHUB, los requerimientos funcionales, no funcionales, de dominio y de interfaz, además el proyecto debe estar cargado en esta herramienta ( realice un video para el cliente, donde le proyecte como se crea el repositorio, como se crean por lo menos 2 requerimientos y como se carga el proyecto )"
+
+S7a — Alcance del repositorio (decisión del usuario): el proyecto queda en git local, sin remoto. Crear el repositorio en GitHub y subirlo es tarea del usuario; se entrega el guion del video y los comandos exactos. El video lo graba el usuario.
+
+## Tasks
+
+| ID | Tarea | Specs | Ruta | Commit |
+| --- | --- | --- | --- | --- |
+| T1 | Scaffold del proyecto Node, git init y rama de trabajo | S6 | inline | c1 |
+| T2 | Capa de datos: conexión, migraciones y seed (users, events, payment_methods, sales) | S3a | inline | c1 |
+| T3 | Autenticación: scrypt, sesión, guard y rutas de login/logout/session | S1 | inline | c2 |
+| T4 | Servicio de ventas con la regla de 3 boletas por cédula (transacción atómica) y rutas API | S3, S3a | inline | c2 |
+| T5 | Tests de backend (login, regla de cédula, concurrencia) | S5, S3a | inline | c2 |
+| T6 | Página de login y redirección automática | S1 | inline | c3 |
+| T7 | Shell de la app con las 3 pestañas y cierre de sesión | S2, S4 | inline | c3 |
+| T8 | Carrusel de conciertos próximos (mínimo 3) | S2 | inline | c3 |
+| T9 | Formulario de compra, lista de medios de pago y panel de compras | S3, S3a | inline | c4 |
+| T10 | Test de UI del login con Playwright | S5, S5a | inline | c4 |
+| T11 | Documentos de requerimientos: funcionales, no funcionales, dominio e interfaz | S7 | inline | c5 |
+| T12 | README y guion del video de entrega | S7, S7a | inline | c5 |
+| T13 | Verificación final: suite completa y prueba manual de punta a punta | S1-S7 | inline | — |
+
+## Log
+
+L1 — Pedido original del usuario (verbatim, ver `caso_de uso.txt`):
+"Caso de estudio B
+Una empresa dedicada a la venta de boletas para conciertos requiere un desarrollo web, para gestionar las ventas. La interfaz debe tener una ventana de login, con Usuario Operario y contraseña Caliventas, si los datos son correctos se debe desplegar automáticamente una segunda ventana.
+La segunda ventana, debe tener 3 pestañas en la parte superior, la primera pestaña debe llamarse Eventos y al dar click debe mostrar un carrusel de imágenes con mínimo 3 conciertos para fechas próximas.
+La segunda pestaña, debe habilitar un formulario, donde el cliente pueda hacer la compra. El cliente debe registrar entonces el primer nombre, el primer apellido, debe poder seleccionar el evento, e indicar cuantas boletas desea comprar, por criterios internos de la organización por cedula registrada solo se pueden comprar 3 boletas. Al terminar el registro debe habilitarse una lista para escoger si las boletas serán canceladas con tarjeta debito, tarjeta de crédito o en un punto de venta en físico, la información de la compra debe pasar a un área.
+La última pestaña debe denominarse cerrar sesión, al dar Click direccionara de nuevo al login.
+Como desarrollador cumpla con los siguientes requisitos de entrega:
+1.	El desarrollo web debe tener una prueba automática para el Login.
+2.	El desarrollo web debe tener una arquitectura para separar responsabilidades (HTML,CSS,JS,Node, Test)
+3.	Se debe tener en un repositorio en GITHUB, los requerimientos funcionales, no funcionales, de dominio y de interfaz, además el proyecto debe estar cargado en esta herramienta ( realice un video para el cliente, donde le proyecte como se crea el repositorio, como se crean por lo menos 2 requerimientos y como se carga el proyecto )"
+
+L2 — Decisión del usuario sobre la cédula: "Agregar campo cédula y validar el límite real" (el enunciado condiciona el tope de 3 boletas a la cédula registrada pero no la pide en el formulario).
+
+L3 — Plan técnico aprobado: Express + `node:sqlite`, regla de 3 boletas validada en el backend, 4 tablas, sin dependencias extra para datos.
+
+L4 — Repositorio: "Dejalo local por ahora". Sin remoto.
+
+L5 — Alcance de la prueba del login: "Backend y también UI", con Playwright como dependencia de desarrollo.
+
+L6 — Observación del entorno: `gh` CLI instalado pero sin autenticar; Node v22.23.1 con `node:sqlite` disponible sin flag (solo `ExperimentalWarning`).
