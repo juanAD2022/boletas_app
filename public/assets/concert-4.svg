@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Electro Andino">
+  <defs>
+    <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1026"/><stop offset="55%" stop-color="#1f2a63"/><stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#g4)"/>
+  <g stroke="#22d3ee" stroke-width="3" fill="none" opacity="0.7">
+    <path d="M0 520 L180 380 L300 470 L470 300 L620 420 L800 250 L980 400 L1200 260"/>
+    <path d="M0 600 L200 470 L340 560 L520 390 L700 500 L880 340 L1060 470 L1200 380" opacity="0.5"/>
+  </g>
+  <g fill="#22d3ee" opacity="0.85">
+    <circle cx="470" cy="300" r="14"/><circle cx="800" cy="250" r="14"/><circle cx="180" cy="380" r="10"/><circle cx="980" cy="400" r="10"/>
+  </g>
+</svg>

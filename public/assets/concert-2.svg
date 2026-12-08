@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-label="Festival del Pacífico">
+  <defs>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#04263a"/><stop offset="60%" stop-color="#0b7285"/><stop offset="100%" stop-color="#12b886"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#g2)"/>
+  <g fill="#0a1b26" opacity="0.45">
+    <path d="M0 520 Q200 430 400 520 T800 520 T1200 500 L1200 700 L0 700 Z"/>
+    <path d="M0 590 Q220 500 440 590 T880 590 T1200 570 L1200 700 L0 700 Z" opacity="0.7"/>
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <circle cx="960" cy="150" r="60"/>
+  </g>
+  <g fill="#12b886" opacity="0.8">
+    <path d="M140 640 q40 -90 80 0 z"/><path d="M260 640 q40 -120 80 0 z"/><path d="M380 640 q40 -70 80 0 z"/>
+  </g>
+</svg>
