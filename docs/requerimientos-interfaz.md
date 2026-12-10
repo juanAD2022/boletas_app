@@ -93,6 +93,12 @@ navegación principal por un margen automático y un divisor, sin cambiar su
 
 ## RI-03 — Pestaña Eventos (panel operativo)
 
+**Composición apilada:** el carrusel usa una escena central: la tarjeta activa queda
+en el centro a escala completa, mientras que la anterior y la siguiente se muestran
+detrás, desplazadas y oscurecidas con una leve rotación. Las tarjetas laterales son
+clickeables y las flechas mantienen el control principal. En móvil se muestra la
+activa a ancho completo y la leyenda pasa debajo del afiche para evitar solapamientos.
+
 | Elemento | Descripción |
 | --- | --- |
 | Cabecera | Antetítulo `Panel operativo`, titular en dos tonos `Próximos conciertos` sobre filete dorado a la izquierda y línea de ayuda |
