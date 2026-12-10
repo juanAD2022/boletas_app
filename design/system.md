@@ -230,6 +230,7 @@ accesos rápidos; además hay un bloque específico que anula la transición del
 | `.event-shortcuts` | Cuatro columnas (dos desde 900 px; fila con desplazamiento y `scroll-snap-type: x proximity` bajo 560 px) |
 | `.app-main label` | Micro-etiqueta en `--muted` con `var(--track-mid)` |
 | `.app-main input` / `select` | Fondo `--navy`, borde `--field-rule`, esquinas rectas; foco con borde dorado y `inset 0 -2px 0` |
+| `#panel-compra .card` | Vidrio redondeado: gradiente `rgba(29,36,57,.55)` → `rgba(20,25,42,.42)`, `backdrop-filter: blur(22px) saturate(120%)`, borde blanco al 14%, radio `--radius` y sombra difusa compuesta; cae a superficie opaca sin soporte de desenfoque |
 | `.card` | Superficie `--navy-raised`, borde `--navy-line` y filete dorado superior, `--edge-sm` |
 | `.form-step` | Bloque con filete dorado de 2 px a la izquierda y separador `--navy-line` arriba |
 | `.step-number` | Bloque numerado recto de 34 px, fondo `--navy`, filete reforzado y cifra dorada |

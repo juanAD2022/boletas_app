@@ -220,6 +220,17 @@ creación; la cuenta no queda autenticada automáticamente.
 cédulas a cualquier cuenta creada desde esta pantalla. Es un riesgo aceptado para
 este caso de estudio, no una configuración recomendada para exposición pública.
 
+### Tarjetas de la pestaña de compra
+
+Las dos tarjetas de la pestaña de compra (datos de la compra y compras registradas)
+usan el vidrio de la pantalla de acceso: fondo semitransparente con desenfoque del
+fondo de concierto, borde claro de un píxel, esquinas redondeadas de 14 px y sombra
+difusa. La tabla y el bloque de medios de pago acompañan el redondeo para no
+cortarse. Sin soporte de `backdrop-filter`, las tarjetas caen a superficie casi
+opaca. Contraste medido sobre píxeles capturados: título 13.7:1, ayuda 7.1:1,
+micro-etiqueta de paso 6.3:1, celda de tabla 15.9:1 y etiqueta sobre la banda
+dorada 10.8:1.
+
 ## Requisitos visuales
 
 | Aspecto | Decisión |

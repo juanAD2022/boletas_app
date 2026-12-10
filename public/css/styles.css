@@ -602,10 +602,53 @@ button:disabled {
   background: linear-gradient(180deg, rgba(7, 13, 28, 0.88), rgba(5, 7, 14, 0.8));
 }
 
-.app-body .card,
 .app-body .operations-summary,
 .app-body .event-shortcut {
   background-color: rgba(12, 21, 38, 0.94);
+}
+
+/* --- Tarjetas de formulario: vidrio redondeado --------------------------- */
+
+/* Las tarjetas de la pestaña de compra toman el vidrio del login: fondo
+   semitransparente, desenfoque de lo que queda detrás, borde claro y sombra
+   difusa. Las esquinas pasan de rectas a redondeadas, así el formulario se lee
+   como superficie propia y no como bloque editorial. */
+#panel-compra .card {
+  background: linear-gradient(180deg, rgba(29, 36, 57, 0.55) 0%, rgba(20, 25, 42, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 4px 16px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+}
+
+/* Sin soporte de desenfoque, la tarjeta vuelve a superficie casi opaca. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #panel-compra .card {
+    background: linear-gradient(180deg, rgba(29, 36, 57, 0.97), rgba(20, 25, 42, 0.97));
+  }
+}
+
+/* Lo que vive dentro de la tarjeta acompaña el redondeo para no cortarse. */
+#panel-compra .table-wrap,
+#panel-compra .fieldset {
+  border-radius: var(--radius-sm);
+  background: rgba(7, 13, 28, 0.55);
+}
+
+#panel-compra .payment-option {
+  border-radius: 7px;
+  background: rgba(7, 13, 28, 0.5);
+}
+
+#panel-compra .form-step {
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+#panel-compra .sales-card .badge {
+  border-radius: 4px;
 }
 
 .app-body ::selection {
