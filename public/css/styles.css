@@ -853,43 +853,122 @@ button:disabled {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  width: min(100%, 34rem);
   margin: 0.55rem 0 0 clamp(0px, 2.4vw, 2rem);
   padding: 0;
-  background: var(--navy);
-  border: 1px solid var(--rule);
-  border-radius: var(--edge-sm);
+  background: transparent;
+  border: 0;
 }
 
 .summary-item {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 0.1rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.55rem minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.75rem;
   min-width: 0;
-  padding: 0.75rem 1.1rem;
+  min-height: 4.1rem;
+  padding: 0.58rem 0.85rem 0.58rem 0.65rem;
+  background: linear-gradient(135deg, rgba(12, 19, 42, 0.96), rgba(7, 10, 25, 0.96));
+  border: 1px solid rgba(91, 140, 255, 0.28);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .summary-item + .summary-item {
-  border-left: 1px solid var(--rule);
+  border-left: 1px solid rgba(91, 140, 255, 0.28);
+}
+
+.summary-thumb {
+  position: relative;
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  width: 2.55rem;
+  height: 2.55rem;
+  overflow: hidden;
+  background: #111a36;
+  border: 1px solid rgba(244, 201, 93, 0.55);
+  border-radius: 0.8rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.summary-thumb::before,
+.summary-thumb::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.summary-thumb::before {
+  inset: 0.45rem 0.35rem auto;
+  height: 0.22rem;
+  border-radius: 999px;
+  box-shadow: 0 0.48rem 0 rgba(255, 255, 255, 0.28), 0 0.96rem 0 rgba(255, 255, 255, 0.16);
+}
+
+.summary-thumb::after {
+  right: 0.38rem;
+  bottom: 0.38rem;
+  width: 0.52rem;
+  height: 0.52rem;
+  border: 2px solid rgba(244, 201, 93, 0.9);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.summary-thumb--events {
+  background: linear-gradient(145deg, #162752, #22204f 52%, #714568);
+}
+
+.summary-thumb--sales {
+  background: linear-gradient(145deg, #0d526a, #101c43 58%, #222b68);
+}
+
+.summary-thumb--tickets {
+  background: linear-gradient(145deg, #5b244f, #241a46 55%, #101a3c);
 }
 
 .summary-item dt {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
   color: var(--muted);
   font-family: var(--font-geometric);
-  font-size: 0.62rem;
+  font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: var(--track-mid);
+  line-height: 1.1;
   text-transform: uppercase;
 }
 
 .summary-item dd {
-  margin: 0;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin: 0.18rem 0 0;
   color: var(--accent);
   font-family: var(--font-geometric);
-  font-size: 1.6rem;
+  font-size: 1.45rem;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+.summary-arrow {
+  display: grid;
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  color: rgba(244, 201, 93, 0.72);
+  font-family: var(--font-geometric);
+  font-size: 1.35rem;
+  line-height: 1;
 }
 
 /* --- Carrusel: póster a sangre ------------------------------------------ */
