@@ -218,7 +218,7 @@ accesos rápidos; además hay un bloque específico que anula la transición del
 | `.panel-title` | Titular geométrico en mayúsculas, peso 800, interlineado 0.94; la segunda palabra va en `.is-gold` |
 | `.rail-head` | Micro-etiqueta seguida de un filete dorado que completa la línea |
 | `.operations-summary` | Tres bloques planos sobre `--navy` con filete dorado, esquinas `--edge-sm` y `margin-top: -1.5rem` para solaparse al marco del carrusel (sin solape bajo 560 px) |
-| `.carousel` | Escena de carrusel con tarjetas apiladas: la activa al centro a escala 1, anterior y siguiente a escala .78 con rotación Y, opacidad .58 y filtro de brillo; en móvil sólo la activa ocupa el ancho y la leyenda baja a un rail plano |
+| `.carousel` | Escena cinematográfica panorámica: paneles verticales superpuestos sobre fondo navy/violeta/negro; la activa al centro a escala 1 con brillo y contraste superiores, anterior y siguiente a escala .9 con rotación Y/Z, opacidad y filtro de brillo; en móvil sólo la activa ocupa el ancho y la leyenda baja a un rail plano |
 | `.carousel` | Marco con filete dorado, `--edge` y `isolation: isolate` para que la leyenda no se pinte sobre el resumen; alto del afiche en la variable local `--hero-art-h` (`clamp(360px, 48vh, 470px)`; `clamp(300px, 42vh, 400px)` desde 900 px; `clamp(180px, 52vw, 260px)` bajo 560 px) |
 | `.slide::after` | Velo del póster: dos degradados oscuros (horizontal y vertical) y un brillo eléctrico superior derecho; el texto queda sobre casi negro |
 | `.slide-caption` | Leyenda en dos columnas (titular y CTA) sobre el velo en escritorio; bajo 560 px pasa a bloque estático bajo el afiche |

@@ -93,11 +93,14 @@ navegación principal por un margen automático y un divisor, sin cambiar su
 
 ## RI-03 — Pestaña Eventos (panel operativo)
 
-**Composición apilada:** el carrusel usa una escena central: la tarjeta activa queda
-en el centro a escala completa, mientras que la anterior y la siguiente se muestran
-detrás, desplazadas y oscurecidas con una leve rotación. Las tarjetas laterales son
-clickeables y las flechas mantienen el control principal. En móvil se muestra la
-activa a ancho completo y la leyenda pasa debajo del afiche para evitar solapamientos.
+**Composición cinematográfica:** el carrusel usa una escena panorámica de paneles
+verticales: la tarjeta activa queda al centro a escala completa, con mayor iluminación
+y contraste, mientras que la anterior y la siguiente se muestran detrás, desplazadas,
+transparentes y con una leve inclinación. El escenario combina navy, violeta, negro,
+reflejos y degradados; el título editorial se mantiene grande y en alto contraste.
+Las tarjetas laterales son clickeables y las flechas mantienen el control principal.
+En móvil se muestra la activa a ancho completo y la leyenda pasa debajo del afiche para
+evitar solapamientos.
 
 | Elemento | Descripción |
 | --- | --- |
