@@ -602,7 +602,6 @@ button:disabled {
   background: linear-gradient(180deg, rgba(7, 13, 28, 0.88), rgba(5, 7, 14, 0.8));
 }
 
-.app-body .operations-summary,
 .app-body .event-shortcut {
   background-color: rgba(12, 21, 38, 0.94);
 }
@@ -856,7 +855,7 @@ button:disabled {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.55rem;
   width: min(100%, 56rem);
-  margin: 0.55rem 0 0 clamp(0px, 2.4vw, 2rem);
+  margin: 0.55rem auto 0;
   padding: 0;
   background: transparent;
   border: 0;
@@ -2023,7 +2022,7 @@ tbody tr:hover {
   .operations-summary {
     grid-template-columns: 1fr;
     width: 100%;
-    margin: 0.9rem 0 0;
+    margin: 0.9rem auto 0;
   }
 
   .summary-item {

@@ -129,3 +129,7 @@ L29 — Pedido del usuario: alinear los indicadores verticalmente y reducir el t
 L30 — Corrección del usuario: "dejes de forma vertical y le quites el fondo del componente". Se mantuvo la columna vertical compacta y se eliminó el relleno y la sombra de cada `.summary-item`; sólo permanecen el borde pill, la miniatura, el valor/etiqueta y el chevron.
 
 L31 — Pedido del usuario: "coloca los indicadores de forma horizontal uno al lado del otro". Se cambió `operations-summary` a una fila de tres pills transparentes con separación compacta; bajo 560 px se conserva el apilado vertical para evitar que las etiquetas se compriman. Capturas revisadas en 1440×900 y 390×844.
+
+L32 — Pedido del usuario: "que queden alineadas al centro y verifica lo del fondo utiliza la skill de ego-browser para verficar". Se centró la fila horizontal con `margin: 0.55rem auto 0`; en móvil conserva margen automático y columna única. La verificación de ego-browser quedó pendiente por un fallo de carga de la página local durante la primera navegación.
+
+L33 — Verificación completada con ego-browser tras corregir la regla global `.app-body .operations-summary`: en viewport 1536px y área de contenido de 1521px, el resumen quedó centrado (`left=312.4`, `right=1208.4`, `width=896`, `centeredInContent=true`). El fondo computado del resumen y de cada indicador quedó transparente (`rgba(0, 0, 0, 0)`) y sin sombra; los tres indicadores permanecieron en una fila. E2E enfocado: 4/4.

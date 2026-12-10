@@ -217,7 +217,7 @@ accesos rápidos; además hay un bloque específico que anula la transición del
 | `.panel-head` | Cabecera marcada con filete dorado de 3 px a la izquierda; antetítulo, titular de dos tonos y entrada de texto |
 | `.panel-title` | Titular geométrico en mayúsculas, peso 800, interlineado 0.94; la segunda palabra va en `.is-gold` |
 | `.rail-head` | Micro-etiqueta seguida de un filete dorado que completa la línea |
-| `.operations-summary` | Fila horizontal de tres indicadores en pills independientes y transparentes, con borde azul tenue y separación uniforme; en móvil se apilan en una columna; cada tarjeta incluye miniatura cuadrada redondeada, valor/etiqueta y chevron discreto |
+| `.operations-summary` | Fila horizontal centrada de tres indicadores en pills independientes y transparentes, con borde azul tenue y separación uniforme; en móvil se apilan en una columna; cada tarjeta incluye miniatura cuadrada redondeada, valor/etiqueta y chevron discreto |
 | `.carousel` | Escena cinematográfica panorámica sin fondo propio: sólo quedan visibles los paneles verticales superpuestos; la activa al centro a escala 1 con brillo y contraste superiores, anterior y siguiente a escala .9 con rotación Y/Z, opacidad y filtro de brillo; en móvil sólo la activa ocupa el ancho y la leyenda baja a un rail plano |
 | `.carousel-track` | Escena con `isolation: isolate` y perspectiva para que la leyenda no se pinte sobre el resumen; alto del afiche en la variable local `--hero-art-h` (`clamp(360px, 48vh, 470px)`; `clamp(300px, 42vh, 400px)` desde 900 px; `clamp(180px, 52vw, 260px)` bajo 560 px) |
 | `.slide::after` | Velo del póster: dos degradados oscuros (horizontal y vertical) y un brillo eléctrico superior derecho; el texto queda sobre casi negro |
