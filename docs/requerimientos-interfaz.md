@@ -113,7 +113,7 @@ quedan visibles únicamente los afiches y sus controles.
 | Botón `Comprar` | Dorado plano con chevron; salta a la pestaña de compra con ese evento ya seleccionado |
 | Flechas | Anterior y siguiente, rectangulares con filete dorado sobre los laterales del afiche |
 | Puntos | Barras rectas arriba a la derecha, una por concierto; indican la posición actual |
-| Resumen operativo | Tres bloques planos solapados al marco del afiche: eventos próximos, compras registradas y boletas vendidas |
+| Resumen operativo | Tres bloques planos debajo de los afiches, con separación visible para no invadir el carrusel: eventos próximos, compras registradas y boletas vendidas |
 | Selección rápida | Una tarjeta tipo póster por evento cargado, con franja de afiche, nombre en mayúsculas, fecha y recinto reales; la activa es el bloque relleno de dorado |
 
 **Datos del resumen:** se calculan únicamente con las colecciones `events` y
@@ -248,7 +248,7 @@ dorada 10.8:1.
 | Dirección | Editorial deportiva reinterpretada para conciertos (S9): carteles, botones y tipografía; sin escudos, jugadores, patrocinadores ni contenido futbolístico |
 | Paleta | Navy profundo por capas (`--bg-deep`, `--navy`, `--navy-raised`), filetes dorados finos y acento eléctrico como brillo y selección de texto |
 | Superficies | Planas, con esquinas de 0 a 3 px, filete de 1 px y sin elevación por sombra; los bloques clave llevan filete dorado de 2–3 px a la izquierda |
-| Composición | Una pieza de acento rellena de dorado por vista: el acceso rápido activo en Eventos y el bloque de totales en Compra; paneles solapados entre el afiche y el resumen |
+| Composición | Una pieza de acento rellena de dorado por vista: el acceso rápido activo en Eventos y el bloque de totales en Compra; paneles del carrusel separados del resumen operativo |
 | Tipografía | Titulares y micro-etiquetas en la sans geométrica del sistema (`--font-geometric`, peso 700–800, mayúsculas, interlineado ajustado); cuerpo en `--font`; serif sólo en el panel de marca del login |
 | Micro-etiquetas | Mayúsculas de 0.58–0.64 rem con tracking de 0.16–0.26 em como antetítulos, marcadores de sección y texto de botón |
 | Botones | Primario dorado plano con chevron; secundario transparente con filete dorado; deshabilitado como secundario atenuado |

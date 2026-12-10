@@ -158,7 +158,7 @@ No hay tokens de espaciado: la hoja usa una retícula de 0.25rem. Valores en uso
 | `0.9rem` | Sangría de los bloques de paso (`padding-left`) y relleno de `fieldset` |
 | `1rem` | Separación de columnas del formulario y sangría de la cabecera del panel |
 | `1.25rem` | Separación entre formulario y panel de compras |
-| `1.4rem`, `1.5rem` | Separación inferior de la cabecera del panel y solapamiento del resumen |
+| `1.4rem`, `1.5rem` | Separación inferior de la cabecera del panel y proporción del resumen |
 | `clamp(0.95rem, …, 1.5rem)` | Relleno de las tarjetas del panel (`clamp(1rem, 2.2vw, 1.5rem)`) |
 | `clamp(1.1rem, 3.4vw, 2.4rem)` | Relleno general del panel operativo |
 | `clamp(1rem, 2.6vw, 1.9rem) clamp(1rem, 3vw, 2.1rem)` | Relleno de la leyenda del póster |
@@ -217,9 +217,9 @@ accesos rápidos; además hay un bloque específico que anula la transición del
 | `.panel-head` | Cabecera marcada con filete dorado de 3 px a la izquierda; antetítulo, titular de dos tonos y entrada de texto |
 | `.panel-title` | Titular geométrico en mayúsculas, peso 800, interlineado 0.94; la segunda palabra va en `.is-gold` |
 | `.rail-head` | Micro-etiqueta seguida de un filete dorado que completa la línea |
-| `.operations-summary` | Tres bloques planos sobre `--navy` con filete dorado, esquinas `--edge-sm` y `margin-top: -1.5rem` para solaparse al marco del carrusel (sin solape bajo 560 px) |
+| `.operations-summary` | Tres bloques planos sobre `--navy` con filete dorado, esquinas `--edge-sm` y `margin-top: 0.55rem` para quedar debajo del carrusel sin invadir sus afiches |
 | `.carousel` | Escena cinematográfica panorámica sin fondo propio: sólo quedan visibles los paneles verticales superpuestos; la activa al centro a escala 1 con brillo y contraste superiores, anterior y siguiente a escala .9 con rotación Y/Z, opacidad y filtro de brillo; en móvil sólo la activa ocupa el ancho y la leyenda baja a un rail plano |
-| `.carousel` | Marco con filete dorado, `--edge` y `isolation: isolate` para que la leyenda no se pinte sobre el resumen; alto del afiche en la variable local `--hero-art-h` (`clamp(360px, 48vh, 470px)`; `clamp(300px, 42vh, 400px)` desde 900 px; `clamp(180px, 52vw, 260px)` bajo 560 px) |
+| `.carousel-track` | Escena con `isolation: isolate` y perspectiva para que la leyenda no se pinte sobre el resumen; alto del afiche en la variable local `--hero-art-h` (`clamp(360px, 48vh, 470px)`; `clamp(300px, 42vh, 400px)` desde 900 px; `clamp(180px, 52vw, 260px)` bajo 560 px) |
 | `.slide::after` | Velo del póster: dos degradados oscuros (horizontal y vertical) y un brillo eléctrico superior derecho; el texto queda sobre casi negro |
 | `.slide-caption` | Leyenda en dos columnas (titular y CTA) sobre el velo en escritorio; bajo 560 px pasa a bloque estático bajo el afiche |
 | `.slide-title` | Titular blanco en mayúsculas con el último bloque en `.slide-title-accent` (dorado) |

@@ -854,7 +854,7 @@ button:disabled {
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: -1.5rem 0 0 clamp(0px, 2.4vw, 2rem);
+  margin: 0.55rem 0 0 clamp(0px, 2.4vw, 2rem);
   padding: 0;
   background: var(--navy);
   border: 1px solid var(--rule);
