@@ -3,10 +3,26 @@ import { escapeHtml, formatCurrency, formatEventDate } from './api.js';
 const AUTOPLAY_MS = 6000;
 
 /**
+ * Titular en dos tonos a partir del nombre real del concierto: el último bloque
+ * de palabras va en oro. No se añade ni se inventa texto.
+ */
+function twoToneTitle(name) {
+  const words = String(name).trim().split(/\s+/).filter(Boolean);
+  const accent = words.pop() ?? '';
+  const lead = words.join(' ');
+
+  if (!lead) {
+    return `<span class="slide-title-accent">${escapeHtml(accent)}</span>`;
+  }
+
+  return `<span class="slide-title-lead">${escapeHtml(lead)}</span> <span class="slide-title-accent">${escapeHtml(accent)}</span>`;
+}
+
+/**
  * Carrusel de conciertos próximos: avance automático, flechas, puntos de
  * navegación y botón de compra por concierto.
  */
-export function createCarousel({ root, track, dots, onBuy }) {
+export function createCarousel({ root, track, dots, shortcuts, onBuy }) {
   let events = [];
   let index = 0;
   let timer = null;
@@ -20,6 +36,10 @@ export function createCarousel({ root, track, dots, onBuy }) {
 
     dots.querySelectorAll('.dot').forEach((dot, position) => {
       dot.setAttribute('aria-current', position === index ? 'true' : 'false');
+    });
+
+    shortcuts.querySelectorAll('.event-shortcut').forEach((shortcut, position) => {
+      shortcut.setAttribute('aria-current', position === index ? 'true' : 'false');
     });
   }
 
@@ -54,11 +74,24 @@ export function createCarousel({ root, track, dots, onBuy }) {
             />
             <div class="slide-caption">
               <div>
-                <h2 class="slide-title">${escapeHtml(event.name)}</h2>
-                <p class="slide-meta">${escapeHtml(event.venue)} · ${formatEventDate(event.eventDate)}</p>
-                <p class="slide-price">${formatCurrency(event.priceCents)} por boleta</p>
+                <p class="slide-eyebrow">Próximo concierto</p>
+                <h2 class="slide-title">${twoToneTitle(event.name)}</h2>
+                <ul class="slide-rail">
+                  <li>
+                    <span class="rail-label">Fecha</span>
+                    <span class="rail-value">${formatEventDate(event.eventDate)}</span>
+                  </li>
+                  <li>
+                    <span class="rail-label">Recinto</span>
+                    <span class="rail-value">${escapeHtml(event.venue)}</span>
+                  </li>
+                  <li>
+                    <span class="rail-label">Boleta</span>
+                    <span class="rail-value">${formatCurrency(event.priceCents)}</span>
+                  </li>
+                </ul>
               </div>
-              <button type="button" class="btn-buy" data-buy="${event.id}">Comprar</button>
+              <button type="button" class="btn-buy" data-buy="${event.id}">Comprar <span class="chevron" aria-hidden="true"></span></button>
             </div>
           </article>`
       )
@@ -70,6 +103,27 @@ export function createCarousel({ root, track, dots, onBuy }) {
           `<button type="button" class="dot" data-go="${position}" aria-label="Ir al concierto ${
             position + 1
           }: ${escapeHtml(event.name)}"></button>`
+      )
+      .join('');
+
+    shortcuts.innerHTML = events
+      .map(
+        (event, position) => `
+          <button
+            type="button"
+            class="event-shortcut"
+            data-go="${position}"
+            data-testid="event-shortcut-${escapeHtml(event.id)}"
+            aria-current="false"
+          >
+            <span class="event-shortcut-art" aria-hidden="true">
+              <img src="${escapeHtml(event.imageUrl)}" alt="" loading="lazy" />
+            </span>
+            <span class="event-shortcut-name">${escapeHtml(event.name)}</span>
+            <span class="event-shortcut-meta">${formatEventDate(event.eventDate)} · ${escapeHtml(
+              event.venue
+            )}</span>
+          </button>`
       )
       .join('');
 
@@ -97,6 +151,14 @@ export function createCarousel({ root, track, dots, onBuy }) {
       goTo(nav.dataset.carousel === 'next' ? index + 1 : index - 1);
       start();
     }
+  });
+
+  shortcuts.addEventListener('click', (event) => {
+    const shortcut = event.target.closest('[data-go]');
+    if (!shortcut) return;
+
+    goTo(Number(shortcut.dataset.go));
+    start();
   });
 
   root.addEventListener('mouseenter', stop);

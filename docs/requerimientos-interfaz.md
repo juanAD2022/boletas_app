@@ -85,30 +85,58 @@ cómodas.
 | Pestaña 3 | `Cerrar sesión` — acción, no panel |
 
 Las tres pestañas están siempre en la parte superior, en el orden del enunciado.
-La pestaña activa se distingue por color y subrayado inferior. Se pueden recorrer
-con `Tab` y activar con `Enter` o `Espacio`.
+La pestaña activa se distingue por color y subrayado inferior. `Cerrar sesión`
+conserva su acción, pero tiene jerarquía secundaria: está separada de la
+navegación principal por un margen automático y un divisor, sin cambiar su
+`data-testid`, su rol ni sus atributos ARIA. Las pestañas se pueden recorrer con
+`Tab` y activar con `Enter` o `Espacio`.
 
-## RI-03 — Pestaña Eventos (carrusel)
+## RI-03 — Pestaña Eventos (panel operativo)
 
 | Elemento | Descripción |
 | --- | --- |
-| Título | `Próximos conciertos`, con una línea de ayuda |
-| Afiche | Imagen de fondo del concierto, ocupa el ancho completo |
-| Leyenda | Nombre del concierto, recinto, fecha en formato largo y precio por boleta |
-| Botón `Comprar` | Salta a la pestaña de compra con ese evento ya seleccionado |
-| Flechas | Anterior y siguiente, sobre los laterales |
-| Puntos | Uno por concierto, indican la posición actual |
+| Cabecera | Antetítulo `Panel operativo`, titular en dos tonos `Próximos conciertos` sobre filete dorado a la izquierda y línea de ayuda |
+| Afiche | Póster a sangre con el SVG local del concierto, con velo de contraste y altura `clamp(360px, 48vh, 470px)` en escritorio |
+| Antetítulo del póster | Micro-etiqueta `Próximo concierto` con regla corta |
+| Titular del póster | Nombre real del concierto en mayúsculas, dos tonos: el último bloque de palabras en dorado |
+| Rail de datos | Fecha real, recinto y precio por boleta, separados por filetes finos |
+| Botón `Comprar` | Dorado plano con chevron; salta a la pestaña de compra con ese evento ya seleccionado |
+| Flechas | Anterior y siguiente, rectangulares con filete dorado sobre los laterales del afiche |
+| Puntos | Barras rectas arriba a la derecha, una por concierto; indican la posición actual |
+| Resumen operativo | Tres bloques planos solapados al marco del afiche: eventos próximos, compras registradas y boletas vendidas |
+| Selección rápida | Una tarjeta tipo póster por evento cargado, con franja de afiche, nombre en mayúsculas, fecha y recinto reales; la activa es el bloque relleno de dorado |
 
-**Comportamiento:** avance automático cada 6 segundos; se pausa al pasar el
-mouse o al enfocar un control; responde a las flechas del teclado; el ciclo es
-circular. Se garantizan al menos 3 conciertos con fechas próximas.
+**Datos del resumen:** se calculan únicamente con las colecciones `events` y
+`sales` que ya carga la aplicación. Eventos próximos corresponde a la cantidad de
+eventos recibidos; compras registradas, al número de ventas; boletas vendidas, a
+la suma de sus cantidades. El resumen se actualiza después de cada compra. No se
+muestran ingresos, capacidad ni otros datos que el servidor no suministra.
+
+**Comportamiento del carrusel:** avance automático cada 6 segundos; se pausa al
+pasar el mouse o al enfocar un control; responde a las flechas del teclado; el
+ciclo es circular. Los accesos rápidos, los puntos y las flechas mantienen
+sincronizada la selección. Se garantizan al menos 3 conciertos con fechas
+próximas. En pantallas angostas, los accesos rápidos forman una fila con
+desplazamiento horizontal propio.
+
+**Composición adaptativa:** bajo 560 px la leyenda deja de superponerse al
+afiche: el póster queda arriba y los datos pasan a un rail plano debajo, de modo
+que el titular nunca se solapa con la imagen ni con las flechas. El resumen deja
+de solaparse en el mismo punto de quiebre.
 
 ## RI-04 — Pestaña Comprar boletas
 
-Dos bloques lado a lado en escritorio y apilados en pantallas angostas: el
+Dos bloques lado a lado en escritorio ancho y apilados desde 1180 px: el
 formulario a la izquierda y el panel de compras a la derecha.
 
 ### Formulario
+
+El formulario conserva todos sus campos, identificadores, nombres, validaciones y
+el mismo envío a la API. Se organiza visualmente en tres secciones siempre
+visibles —`Paso 1 · Cliente`, `Paso 2 · Entradas` y `Paso 3 · Pago`— con marcadores
+numerados rectangulares y filete dorado a la izquierda de cada bloque. No es un
+asistente: ningún paso oculta los demás ni cambia la habilitación progresiva de
+los medios de pago.
 
 | Campo | Tipo | Obligatorio | Validación | Mensaje de error |
 | --- | --- | --- | --- | --- |
@@ -151,8 +179,13 @@ correspondiente y la cantidad y el cupo se actualizan.
 | Total | Monto en pesos colombianos, alineado a la derecha |
 
 El encabezado muestra la cantidad de compras en una etiqueta y, debajo de la
-tabla, el total de boletas vendidas. Sin compras, se muestra
-`Todavía no hay compras registradas.`
+tabla, el total de boletas vendidas en un bloque relleno de dorado con texto
+navy. Sin compras, se muestra `Todavía no hay compras registradas.` La tabla
+conserva sus seis columnas y sus `data-testid`, con cabecera en micro-etiqueta
+dorada. En escritorio tiene ancho suficiente para mostrar Total sin recortes; en
+pantallas angostas usa desplazamiento horizontal intencional dentro de una
+región enfocable, con una indicación visible, sin eliminar información ni
+desbordar la página.
 
 ## RI-05 — Pestaña Cerrar sesión
 
@@ -191,13 +224,20 @@ este caso de estudio, no una configuración recomendada para exposición públic
 
 | Aspecto | Decisión |
 | --- | --- |
-| Paleta | Fondo oscuro azul-noche, superficies elevadas y acento dorado (entradas de concierto) |
+| Dirección | Editorial deportiva reinterpretada para conciertos (S9): carteles, botones y tipografía; sin escudos, jugadores, patrocinadores ni contenido futbolístico |
+| Paleta | Navy profundo por capas (`--bg-deep`, `--navy`, `--navy-raised`), filetes dorados finos y acento eléctrico como brillo y selección de texto |
+| Superficies | Planas, con esquinas de 0 a 3 px, filete de 1 px y sin elevación por sombra; los bloques clave llevan filete dorado de 2–3 px a la izquierda |
+| Composición | Una pieza de acento rellena de dorado por vista: el acceso rápido activo en Eventos y el bloque de totales en Compra; paneles solapados entre el afiche y el resumen |
+| Tipografía | Titulares y micro-etiquetas en la sans geométrica del sistema (`--font-geometric`, peso 700–800, mayúsculas, interlineado ajustado); cuerpo en `--font`; serif sólo en el panel de marca del login |
+| Micro-etiquetas | Mayúsculas de 0.58–0.64 rem con tracking de 0.16–0.26 em como antetítulos, marcadores de sección y texto de botón |
+| Botones | Primario dorado plano con chevron; secundario transparente con filete dorado; deshabilitado como secundario atenuado |
 | Color de error | Rojo con fondo tenue y borde lateral |
 | Color de confirmación | Verde con fondo tenue y borde lateral |
-| Tipografía | Serif para títulos, sans-serif del sistema para el resto |
-| Contraste | Texto claro sobre fondo oscuro, con contraste suficiente para lectura prolongada |
-| Estados | Todo control interactivo tiene estado de foco visible, de deshabilitado y de hover |
-| Adaptabilidad | Escritorio desde 1280 px; una columna por debajo de 900 px; tabla con desplazamiento horizontal |
+| Recursos | Sólo los SVG locales de `public/assets` y la foto de boletas; sin fuentes, imágenes ni CDN remotos |
+| Contraste | Verificado con valores computados: sobre el póster, el peor caso da 18.04:1 (titular blanco), 11.48:1 (dorado) y 16.52:1 (valor del rail); los filetes de campo dan 3.23:1 sobre la tarjeta |
+| Estados | Todo control interactivo tiene estado de foco visible, de deshabilitado y de hover; el color nunca es la única señal |
+| Adaptabilidad | Formulario y compras lado a lado en escritorio ancho; una columna desde 1180 px; bajo 560 px la leyenda del póster deja de superponerse y tabla y accesos usan desplazamiento horizontal propio |
+| Movimiento reducido | `prefers-reduced-motion` prácticamente elimina animaciones y transiciones, incluidos el carrusel, los paneles y los accesos rápidos |
 
 ## Accesibilidad
 
@@ -207,8 +247,13 @@ este caso de estudio, no una configuración recomendada para exposición públic
 | Mensajes anunciados | `role="alert"` para errores y `role="status"` para confirmaciones |
 | Formularios etiquetados | Cada campo tiene `<label for>` asociado |
 | Navegación por teclado | Pestañas y carrusel operables sin mouse |
-| Texto alternativo | Cada afiche tiene `alt` con el nombre del concierto |
+| Texto alternativo | Cada afiche del carrusel tiene `alt` con el nombre del concierto; las miniaturas de los accesos rápidos son decorativas (`alt` vacío y contenedor `aria-hidden`) porque el nombre ya está en texto |
+| Rail de datos | Etiquetas visibles (`Fecha`, `Recinto`, `Boleta`) junto a cada valor, sin depender del color |
+| Chevron decorativo | El chevron de los botones va en un `span` con `aria-hidden`, así el nombre accesible sigue siendo `Comprar` o `Registrar compra` |
 | Contenido oculto | `hidden` para paneles inactivos; `sr-only` para texto solo de lectores |
+| Resumen etiquetado | Lista de descripción con un término visible asociado a cada valor operativo |
+| Tabla desplazable | Región con nombre accesible y foco de teclado; el desplazamiento no sacrifica columnas |
+| Contraste no textual | Los bordes que identifican campos, opciones de pago y `fieldset` usan `--field-rule` (3.23:1 sobre la tarjeta); los filetes decorativos nunca son la única señal de un control |
 
 ## Estados posibles de la interfaz de login
 

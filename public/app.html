@@ -6,7 +6,7 @@
     <title>Boletas — Venta de boletas</title>
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
-  <body>
+  <body class="app-body">
     <header class="topbar">
       <p class="brand"><span class="brand-mark">♪</span> Boletas</p>
       <span class="topbar-user" data-testid="session-user"></span>
@@ -37,7 +37,7 @@
         Comprar boletas
       </button>
       <button
-        class="tab"
+        class="tab tab-logout"
         role="tab"
         id="tab-salir"
         data-tab="salir"
@@ -58,14 +58,13 @@
         aria-labelledby="tab-eventos"
         data-testid="panel-eventos"
       >
-        <div class="section-head">
-          <div>
-            <h1>Próximos conciertos</h1>
-            <p class="muted small">
-              Conciertos con fechas próximas. Hacé clic en «Comprar» y pasás directo al formulario.
-            </p>
-          </div>
-        </div>
+        <header class="panel-head">
+          <p class="eyebrow">Panel operativo</p>
+          <h1 class="panel-title">Próximos <span class="is-gold">conciertos</span></h1>
+          <p class="panel-lede">
+            Conciertos con fechas próximas. Hacé clic en «Comprar» y pasás directo al formulario.
+          </p>
+        </header>
 
         <div class="carousel" data-testid="carousel">
           <div class="carousel-track" id="carousel-track" data-testid="carousel-track"></div>
@@ -73,6 +72,36 @@
           <button class="carousel-nav next" data-carousel="next" aria-label="Concierto siguiente">›</button>
           <div class="carousel-dots" id="carousel-dots" data-testid="carousel-dots"></div>
         </div>
+
+        <dl class="operations-summary" aria-label="Resumen operativo" data-testid="operations-summary">
+          <div class="summary-item">
+            <dt id="summary-events-label">Eventos próximos</dt>
+            <dd data-testid="summary-events" aria-labelledby="summary-events-label">0</dd>
+          </div>
+          <div class="summary-item">
+            <dt id="summary-sales-label">Compras registradas</dt>
+            <dd data-testid="summary-sales" aria-labelledby="summary-sales-label">0</dd>
+          </div>
+          <div class="summary-item">
+            <dt id="summary-tickets-label">Boletas vendidas</dt>
+            <dd data-testid="summary-tickets" aria-labelledby="summary-tickets-label">0</dd>
+          </div>
+        </dl>
+
+        <div class="rail-head">
+          <p class="eyebrow">Selección rápida</p>
+        </div>
+
+        <div
+          class="event-shortcuts"
+          id="event-shortcuts"
+          role="group"
+          aria-label="Selección rápida de conciertos"
+          data-testid="event-shortcuts"
+        ></div>
+        <p class="event-shortcuts-hint" data-testid="event-shortcuts-hint">
+          Deslizá para ver todos los eventos →
+        </p>
       </section>
 
       <!-- Pestaña 2: Formulario de compra y panel de compras -->
@@ -84,8 +113,12 @@
         data-testid="panel-compra"
         hidden
       >
+        <div class="rail-head">
+          <p class="eyebrow">Registro de compra</p>
+        </div>
+
         <div class="sale-layout">
-          <form class="card" id="sale-form" novalidate data-testid="sale-form">
+          <form class="card sale-form" id="sale-form" novalidate data-testid="sale-form">
             <div class="section-head">
               <h2>Datos de la compra</h2>
             </div>
@@ -93,67 +126,102 @@
             <p class="error" id="sale-error" role="alert" data-testid="sale-error" hidden></p>
             <p class="success" id="sale-success" role="status" data-testid="sale-success" hidden></p>
 
-            <div class="field-row">
-              <div class="field">
-                <label for="firstName">Primer nombre</label>
-                <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="60" data-testid="firstName" />
+            <section class="form-step form-step--client" aria-labelledby="sale-client-title">
+              <header class="form-step-head">
+                <span class="step-number" aria-hidden="true">1</span>
+                <div>
+                  <p class="step-label">Paso 1</p>
+                  <h3 id="sale-client-title">Cliente</h3>
+                </div>
+              </header>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="firstName">Primer nombre</label>
+                  <input id="firstName" name="firstName" type="text" autocomplete="given-name" maxlength="60" data-testid="firstName" />
+                </div>
+                <div class="field">
+                  <label for="lastName">Primer apellido</label>
+                  <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="60" data-testid="lastName" />
+                </div>
               </div>
+
               <div class="field">
-                <label for="lastName">Primer apellido</label>
-                <input id="lastName" name="lastName" type="text" autocomplete="family-name" maxlength="60" data-testid="lastName" />
+                <label for="cedula">Cédula</label>
+                <input
+                  id="cedula"
+                  name="cedula"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="12"
+                  data-testid="cedula"
+                />
+                <p class="hint" id="cedula-hint" data-testid="cedula-hint">
+                  Por criterios internos, una cédula puede comprar un máximo de 3 boletas.
+                </p>
               </div>
-            </div>
+            </section>
 
-            <div class="field">
-              <label for="cedula">Cédula</label>
-              <input
-                id="cedula"
-                name="cedula"
-                type="text"
-                inputmode="numeric"
-                autocomplete="off"
-                maxlength="12"
-                data-testid="cedula"
-              />
-              <p class="hint" id="cedula-hint" data-testid="cedula-hint">
-                Por criterios internos, una cédula puede comprar un máximo de 3 boletas.
-              </p>
-            </div>
+            <section class="form-step form-step--tickets" aria-labelledby="sale-tickets-title">
+              <header class="form-step-head">
+                <span class="step-number" aria-hidden="true">2</span>
+                <div>
+                  <p class="step-label">Paso 2</p>
+                  <h3 id="sale-tickets-title">Entradas</h3>
+                </div>
+              </header>
 
-            <div class="field">
-              <label for="eventId">Evento</label>
-              <select id="eventId" name="eventId" data-testid="eventId"></select>
-            </div>
+              <div class="field">
+                <label for="eventId">Evento</label>
+                <select id="eventId" name="eventId" data-testid="eventId"></select>
+              </div>
 
-            <div class="field">
-              <label for="quantity">Cantidad de boletas</label>
-              <select id="quantity" name="quantity" data-testid="quantity">
-                <option value="1">1 boleta</option>
-                <option value="2">2 boletas</option>
-                <option value="3">3 boletas</option>
-              </select>
-            </div>
+              <div class="field">
+                <label for="quantity">Cantidad de boletas</label>
+                <select id="quantity" name="quantity" data-testid="quantity">
+                  <option value="1">1 boleta</option>
+                  <option value="2">2 boletas</option>
+                  <option value="3">3 boletas</option>
+                </select>
+              </div>
+            </section>
 
-            <fieldset class="fieldset" data-testid="payment-fieldset">
-              <legend>Medio de pago</legend>
-              <div class="payment-options" id="payment-options" data-testid="payment-options"></div>
-              <p class="payment-hint" id="payment-hint">
-                Completá nombre, apellido, cédula, evento y cantidad para habilitar las formas de pago.
-              </p>
-            </fieldset>
+            <section class="form-step form-step--payment" aria-labelledby="sale-payment-title">
+              <header class="form-step-head">
+                <span class="step-number" aria-hidden="true">3</span>
+                <div>
+                  <p class="step-label">Paso 3</p>
+                  <h3 id="sale-payment-title">Pago</h3>
+                </div>
+              </header>
+
+              <fieldset class="fieldset" data-testid="payment-fieldset">
+                <legend>Medio de pago</legend>
+                <div class="payment-options" id="payment-options" data-testid="payment-options"></div>
+                <p class="payment-hint" id="payment-hint" data-testid="payment-hint">
+                  Completá nombre, apellido, cédula, evento y cantidad para habilitar las formas de pago.
+                </p>
+              </fieldset>
+            </section>
 
             <button type="submit" class="btn-primary" id="sale-submit" data-testid="sale-submit" disabled>
               Registrar compra
             </button>
           </form>
 
-          <section class="card" data-testid="sales-panel">
+          <section class="card sales-card" data-testid="sales-panel">
             <div class="section-head">
               <h2>Compras registradas</h2>
               <span class="badge" id="sales-count" data-testid="sales-count">0</span>
             </div>
 
-            <div class="table-wrap">
+            <div
+              class="table-wrap"
+              role="region"
+              aria-label="Tabla de compras registradas"
+              tabindex="0"
+            >
               <table>
                 <caption class="sr-only">Compras registradas en esta sesión de trabajo</caption>
                 <thead>
@@ -169,6 +237,9 @@
                 <tbody id="sales-body" data-testid="sales-body"></tbody>
               </table>
             </div>
+            <p class="table-scroll-hint muted small">
+              En pantallas angostas, desplazá la tabla para ver todas las columnas.
+            </p>
 
             <p class="empty" id="sales-empty" data-testid="sales-empty">
               Todavía no hay compras registradas.

@@ -21,11 +21,25 @@
   --ok-soft: #10322a;
   --radius: 14px;
   --radius-sm: 9px;
-  --shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
   --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: Georgia, "Times New Roman", serif;
   --font-geometric: "Century Gothic", "Avenir Next", "Segoe UI", "Trebuchet MS", system-ui,
     sans-serif;
+
+  /* --- Panel operativo: tokens editoriales (T15 · S9) -------------------- */
+  /* Capas navy propias de la vista principal. El login no usa estos tokens. */
+  --bg-deep: #05070e;
+  --navy: #070d1c;
+  --navy-raised: #0c1526;
+  --navy-line: #1b2942;
+  --electric: #5b8cff;
+  --rule: rgba(244, 201, 93, 0.34);
+  --rule-strong: rgba(244, 201, 93, 0.72);
+  --field-rule: rgba(244, 201, 93, 0.45);
+  --edge: 3px;
+  --edge-sm: 2px;
+  --track-wide: 0.26em;
+  --track-mid: 0.16em;
 }
 
 * {
@@ -550,66 +564,121 @@ button:disabled {
   }
 }
 
-/* --- Layout de la aplicación -------------------------------------------- */
+/* ==========================================================================
+   Panel operativo — vista principal
+   Lenguaje editorial: navy por capas, filetes dorados finos, superficies
+   planas, esquinas rectas y micro-etiquetas en mayúsculas. El login queda
+   fuera de este bloque y conserva su estilo.
+   ========================================================================== */
+
+.app-body {
+  background-color: var(--bg-deep);
+  background-image: radial-gradient(80rem 34rem at 8% -10%, rgba(91, 140, 255, 0.16), transparent 62%),
+    radial-gradient(60rem 30rem at 96% -6%, rgba(244, 201, 93, 0.1), transparent 60%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, var(--navy) 0%, var(--bg-deep) 70%);
+}
+
+.app-body ::selection {
+  background: rgba(91, 140, 255, 0.38);
+  color: #fff;
+}
 
 .topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
-  padding: 0.9rem clamp(1rem, 4vw, 2.5rem);
-  background: rgba(11, 13, 23, 0.85);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(8px);
+  gap: 0.9rem;
+  padding: 0.7rem clamp(1rem, 4vw, 2.5rem);
+  background: linear-gradient(180deg, rgba(7, 13, 28, 0.97), rgba(5, 7, 14, 0.92));
+  border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(10px);
 }
 
 .topbar .brand {
   margin: 0;
 }
 
+/* Marca del panel: bloque cuadrado en oro plano, sin degradado ni radio. */
+.topbar .brand-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: var(--edge-sm);
+  font-size: 0.95rem;
+}
+
+.topbar .brand {
+  font-family: var(--font-geometric);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: var(--track-wide);
+}
+
 .topbar-user {
   margin-left: auto;
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--rule);
   color: var(--muted);
-  font-size: 0.88rem;
+  font-family: var(--font-geometric);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
 }
 
 .app-main {
-  padding: clamp(1rem, 4vw, 2.5rem);
-  max-width: 1180px;
+  max-width: 1320px;
   margin: 0 auto;
+  padding: clamp(1.1rem, 3.4vw, 2.4rem);
 }
 
 /* --- Pestañas ------------------------------------------------------------ */
 
 .tabs {
   display: flex;
-  gap: 0.25rem;
+  gap: 0;
   padding: 0 clamp(1rem, 4vw, 2.5rem);
-  background: var(--bg-soft);
-  border-bottom: 1px solid var(--border);
+  background: rgba(7, 13, 28, 0.72);
+  border-bottom: 1px solid var(--rule);
   overflow-x: auto;
 }
 
 .tab {
-  padding: 0.9rem 1.15rem;
+  padding: 0.85rem 1.1rem;
   background: transparent;
-  color: var(--muted);
-  font-weight: 600;
-  font-size: 0.95rem;
-  border-bottom: 3px solid transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
   border-radius: 0;
+  color: var(--muted);
+  font-family: var(--font-geometric);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .tab:hover {
+  background: rgba(244, 201, 93, 0.06);
   color: var(--text);
-  background: rgba(255, 255, 255, 0.03);
 }
 
 .tab[aria-selected="true"] {
-  color: var(--accent);
+  background: linear-gradient(180deg, rgba(244, 201, 93, 0.14), rgba(244, 201, 93, 0.02));
   border-bottom-color: var(--accent);
-  background: rgba(244, 201, 93, 0.07);
+  color: var(--accent);
+}
+
+.tab-logout {
+  margin-left: auto;
+  border-left: 1px solid var(--rule);
+  font-weight: 600;
+}
+
+.tab-logout:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
 }
 
 .tab-panel {
@@ -627,24 +696,141 @@ button:disabled {
   }
 }
 
+/* --- Cabeceras editoriales ---------------------------------------------- */
+
+.panel-head {
+  margin: 0 0 1.4rem;
+  padding-left: 1rem;
+  border-left: var(--edge) solid var(--accent);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-family: var(--font-geometric);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+.panel-title {
+  margin: 0;
+  font-family: var(--font-geometric);
+  font-size: clamp(1.7rem, 4.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.panel-title .is-gold {
+  color: var(--accent);
+}
+
+.panel-lede {
+  max-width: 62ch;
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 1.1rem;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-/* --- Carrusel ------------------------------------------------------------ */
+.app-main .section-head h2 {
+  font-family: var(--font-geometric);
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Micro-etiqueta con filete que cierra la línea: separador de sección. */
+.rail-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.7rem;
+}
+
+.rail-head .eyebrow {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.rail-head::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: var(--rule);
+}
+
+/* --- Resumen operativo --------------------------------------------------- */
+
+.operations-summary {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: -1.5rem 0 0 clamp(0px, 2.4vw, 2rem);
+  padding: 0;
+  background: var(--navy);
+  border: 1px solid var(--rule);
+  border-radius: var(--edge-sm);
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.1rem;
+  min-width: 0;
+  padding: 0.75rem 1.1rem;
+}
+
+.summary-item + .summary-item {
+  border-left: 1px solid var(--rule);
+}
+
+.summary-item dt {
+  color: var(--muted);
+  font-family: var(--font-geometric);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+}
+
+.summary-item dd {
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--font-geometric);
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Carrusel: póster a sangre ------------------------------------------ */
 
 .carousel {
+  --hero-art-h: clamp(360px, 48vh, 470px);
   position: relative;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  isolation: isolate;
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  border-radius: var(--edge);
+  box-shadow: none;
   overflow: hidden;
-  background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .carousel-track {
@@ -661,125 +847,534 @@ button:disabled {
 .slide img {
   display: block;
   width: 100%;
-  height: clamp(220px, 42vh, 420px);
+  height: var(--hero-art-h);
   object-fit: cover;
+}
+
+/* Velo del póster: oscurece el tercio inferior y el lateral del titular para
+   que el texto quede sobre casi negro, y deja un brillo eléctrico arriba a la
+   derecha como acento secundario. */
+.slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+      105deg,
+      rgba(4, 7, 15, 0.96) 0%,
+      rgba(4, 7, 15, 0.78) 40%,
+      rgba(4, 7, 15, 0.18) 68%,
+      rgba(4, 7, 15, 0.55) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(4, 7, 15, 0.99) 0%,
+      rgba(4, 7, 15, 0.72) 38%,
+      rgba(4, 7, 15, 0.1) 70%
+    ),
+    radial-gradient(70% 90% at 88% 6%, rgba(91, 140, 255, 0.28), transparent 62%);
+  pointer-events: none;
 }
 
 .slide-caption {
   position: absolute;
   inset: auto 0 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1.5rem clamp(1rem, 3vw, 1.75rem) 1.25rem;
-  background: linear-gradient(to top, rgba(6, 8, 16, 0.95), rgba(6, 8, 16, 0));
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem 1.75rem;
+  padding: clamp(1rem, 2.6vw, 1.9rem) clamp(1rem, 3vw, 2.1rem);
 }
 
+.slide-caption > div {
+  min-width: 0;
+}
+
+.slide-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-family: var(--font-geometric);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+.slide-eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--accent);
+}
+
+/* Titular en dos tonos: el nombre real del concierto se parte en dos bloques,
+   el último en oro. Sin datos inventados: sale de event.name. */
 .slide-title {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+  color: #fff;
+  font-family: var(--font-geometric);
+  font-size: clamp(1.7rem, 4.4vw, 3rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
 }
 
-.slide-meta {
-  margin: 0.25rem 0 0;
-  color: #cfd6e8;
-  font-size: 0.9rem;
-}
-
-.slide-price {
-  margin: 0.35rem 0 0;
+.slide-title-accent {
   color: var(--accent);
+}
+
+.slide-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0;
+  max-width: 46rem;
+  margin: 0.9rem 0 0;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid var(--rule-strong);
+  list-style: none;
+}
+
+.slide-rail li {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0 0.9rem;
+}
+
+.slide-rail li:first-child {
+  padding-left: 0;
+}
+
+.slide-rail li + li {
+  border-left: 1px solid var(--rule);
+}
+
+.rail-label {
+  color: var(--accent);
+  font-family: var(--font-geometric);
+  font-size: 0.58rem;
   font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
 }
 
-.btn-buy {
-  padding: 0.6rem 1.1rem;
-  background: rgba(244, 201, 93, 0.14);
-  border: 1px solid var(--accent);
-  color: var(--accent);
+.rail-value {
+  color: #f2f5fb;
+  font-size: 0.85rem;
   font-weight: 600;
-  font-size: 0.9rem;
+  line-height: 1.25;
+}
+
+/* Botones: primario en oro plano; secundario transparente con filete dorado. */
+.btn-buy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.15rem;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  color: var(--accent-ink);
+  font-family: var(--font-geometric);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .btn-buy:hover {
-  background: var(--accent);
-  color: var(--accent-ink);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+}
+
+.btn-buy .chevron,
+.app-main .btn-primary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
 }
 
 .carousel-nav {
   position: absolute;
-  top: 50%;
+  top: calc(var(--hero-art-h) / 2);
   transform: translateY(-50%);
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  background: rgba(8, 10, 20, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 50%;
-  color: #fff;
-  font-size: 1.1rem;
+  width: 44px;
+  height: 44px;
+  background: rgba(4, 7, 15, 0.86);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  color: var(--accent);
+  font-family: var(--font-geometric);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .carousel-nav:hover {
-  background: rgba(244, 201, 93, 0.9);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--accent-ink);
-  border-color: transparent;
+}
+
+/* El desplazamiento de 1px al presionar no debe pisar el centrado vertical. */
+.carousel-nav:active:not(:disabled) {
+  transform: translateY(-50%);
 }
 
 .carousel-nav.prev {
-  left: 0.75rem;
+  left: 0.85rem;
 }
 
 .carousel-nav.next {
-  right: 0.75rem;
+  right: 0.85rem;
 }
 
 .carousel-dots {
   position: absolute;
-  bottom: 0.6rem;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
   display: flex;
-  gap: 0.4rem;
+  gap: 0.15rem;
+  padding: 0.15rem 0.3rem;
+  background: rgba(4, 7, 15, 0.78);
+  border: 1px solid var(--rule);
+  border-radius: 0;
 }
 
 .dot {
-  width: 9px;
-  height: 9px;
+  position: relative;
+  width: 24px;
+  height: 24px;
   padding: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.4);
+  border-radius: 0;
+  background: transparent;
 }
 
-.dot[aria-current="true"] {
+.dot::before {
+  content: "";
+  position: absolute;
+  inset: 9px 2px;
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.dot:hover::before {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.dot[aria-current="true"]::before {
   background: var(--accent);
-  transform: scale(1.25);
+}
+
+/* --- Accesos rápidos: miniaturas de cartel ------------------------------ */
+
+.event-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0;
+}
+
+.event-shortcuts-hint {
+  display: none;
+}
+
+.event-shortcut {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem 0.8rem;
+  background: var(--navy-raised);
+  border: 1px solid var(--rule);
+  border-radius: var(--edge-sm);
+  color: var(--text);
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.event-shortcut-art {
+  display: block;
+  height: 48px;
+  margin: -0.7rem -0.8rem 0.5rem;
+  overflow: hidden;
+  background: var(--navy);
+  border-bottom: 1px solid var(--rule);
+}
+
+.event-shortcut-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* El tile activo es el panel relleno de acento de la composición. */
+.event-shortcut[aria-current="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+  color: var(--accent-ink);
+}
+
+.event-shortcut:not([aria-current="true"]):hover {
+  background: var(--navy);
+  border-color: var(--rule-strong);
+}
+
+.event-shortcut[aria-current="true"] .event-shortcut-art {
+  border-bottom-color: rgba(36, 28, 0, 0.35);
+}
+
+.event-shortcut[aria-current="true"] .event-shortcut-name::after {
+  content: " · Actual";
+  color: inherit;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: var(--track-mid);
+}
+
+.event-shortcut-name {
+  color: inherit;
+  font-family: var(--font-geometric);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.event-shortcut-meta {
+  color: var(--muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.event-shortcut[aria-current="true"] .event-shortcut-meta {
+  color: rgba(36, 28, 0, 0.74);
+}
+
+.tab:focus-visible,
+.btn-primary:focus-visible,
+.btn-buy:focus-visible,
+.carousel-nav:focus-visible,
+.dot:focus-visible,
+.event-shortcut:focus-visible,
+.table-wrap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* --- Compra -------------------------------------------------------------- */
 
 .sale-layout {
   display: grid;
-  grid-template-columns: minmax(380px, 1fr) minmax(0, 1.3fr);
-  gap: 1.5rem;
+  grid-template-columns: minmax(360px, 0.85fr) minmax(0, 1.35fr);
+  gap: 1.25rem;
   align-items: start;
 }
 
-@media (max-width: 900px) {
-  .sale-layout {
-    grid-template-columns: 1fr;
-  }
+/* Cliente y entradas avanzan en paralelo en escritorio; pago y CTA ocupan todo
+   el ancho. Todos los campos permanecen visibles (no es un wizard). */
+.sale-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+  align-content: start;
+}
+
+.sale-form > .section-head,
+.sale-form > .error,
+.sale-form > .success,
+.sale-form > .form-step--payment,
+.sale-form > #sale-submit {
+  grid-column: 1 / -1;
+}
+
+.sale-form > .form-step--client {
+  grid-column: 1;
+}
+
+.sale-form > .form-step--tickets {
+  grid-column: 2;
+}
+
+/* Mensajes del panel: mismo lenguaje recto que el resto de la vista. */
+.app-main .error,
+.app-main .success {
+  border-radius: 0;
 }
 
 .card {
-  padding: 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  background: var(--navy-raised);
+  border: 1px solid var(--navy-line);
+  border-top: 1px solid var(--rule);
+  border-radius: var(--edge-sm);
+}
+
+/* Bloques marcados con filete dorado a la izquierda. */
+.form-step {
+  margin-top: 1rem;
+  padding: 0.9rem 0 0.15rem 0.9rem;
+  border-top: 1px solid var(--navy-line);
+  border-left: var(--edge-sm) solid var(--rule);
+}
+
+.form-step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.form-step-head h3 {
+  margin: 0;
+  font-family: var(--font-geometric);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+/* Marcador de paso como bloque numerado recto, no como círculo suave. */
+.step-number {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  background: var(--navy);
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  color: var(--accent);
+  font-family: var(--font-geometric);
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.step-label {
+  margin: 0 0 0.15rem;
+  color: var(--muted);
+  font-family: var(--font-geometric);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+}
+
+/* Etiquetas y campos del panel: micro-etiquetas y superficies rectas. */
+.app-main label {
+  margin-bottom: 0.3rem;
+  color: var(--muted);
+  font-family: var(--font-geometric);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+}
+
+.app-main input,
+.app-main select {
+  padding: 0.65rem 0.7rem;
+  background: var(--navy);
+  border: 1px solid var(--field-rule);
+  border-radius: 0;
+  color: var(--text);
+}
+
+.app-main input:focus,
+.app-main select:focus {
+  border-color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.app-main input[aria-invalid="true"],
+.app-main select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.form-step .field:last-child,
+.form-step .field-row:last-child {
+  margin-bottom: 0;
+}
+
+.form-step .fieldset {
+  margin: 0;
+}
+
+#sale-submit {
+  margin-top: 1.25rem;
+  padding: 0.95rem 1.25rem;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  color: var(--accent-ink);
+  font-family: var(--font-geometric);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+}
+
+#sale-submit:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  filter: none;
+}
+
+/* El id gana especificidad: el estado deshabilitado se declara también aquí.
+   Un botón inactivo se lee como secundario (filete, sin relleno), no como un
+   oro apagado que parece pulsable. */
+#sale-submit:disabled {
+  background: transparent;
+  border-color: var(--field-rule);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+/* El primario del panel es ancho completo, plano y con chevron al final. */
+.app-main .btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  color: var(--accent-ink);
+  font-family: var(--font-geometric);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
+}
+
+.app-main .btn-primary:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  filter: none;
+}
+
+.app-main .btn-primary:disabled {
+  opacity: 0.55;
 }
 
 .field-row {
@@ -795,24 +1390,27 @@ button:disabled {
 }
 
 .hint {
-  margin: 0.35rem 0 0;
-  font-size: 0.8rem;
+  margin: 0.4rem 0 0;
   color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.45;
 }
 
 .fieldset {
-  margin: 1.25rem 0 0;
-  padding: 1rem;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-sm);
+  margin: 0;
+  padding: 0.9rem;
+  background: var(--navy);
+  border: 1px solid var(--field-rule);
+  border-radius: 0;
 }
 
 .fieldset legend {
   padding: 0 0.4rem;
-  color: var(--muted);
-  font-size: 0.8rem;
+  color: var(--accent);
+  font-family: var(--font-geometric);
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--track-wide);
   text-transform: uppercase;
 }
 
@@ -826,15 +1424,22 @@ button:disabled {
   align-items: center;
   gap: 0.65rem;
   padding: 0.65rem 0.8rem;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  background: var(--navy-raised);
+  border: 1px solid var(--field-rule);
+  border-radius: 0;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
 .payment-option:hover:not(.is-disabled) {
-  border-color: var(--accent);
+  border-color: var(--rule-strong);
+}
+
+/* Seleccionado: filete dorado a la izquierda además del radio marcado. */
+.payment-option:has(input:checked) {
+  background: var(--navy);
+  border-color: var(--rule-strong);
+  box-shadow: inset var(--edge) 0 0 var(--accent);
 }
 
 .payment-option input {
@@ -842,8 +1447,40 @@ button:disabled {
   accent-color: var(--accent);
 }
 
-.payment-option span {
+.payment-option span,
+.payment-option label {
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.86rem;
   font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 700px) {
+  .payment-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .payment-option {
+    min-width: 0;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.55rem 0.6rem;
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+
+  .payment-option input {
+    flex: 0 0 auto;
+    margin-top: 0.1rem;
+  }
+
+  .payment-option span,
+  .payment-option label {
+    min-width: 0;
+    font-size: 0.78rem;
+  }
 }
 
 .payment-option:has(input:disabled) {
@@ -852,32 +1489,42 @@ button:disabled {
 }
 
 .payment-hint {
-  margin: 0.5rem 0 0;
-  font-size: 0.8rem;
+  margin: 0.6rem 0 0;
   color: var(--accent);
+  font-size: 0.78rem;
 }
 
 /* --- Panel de compras ---------------------------------------------------- */
 
+.sales-card {
+  min-width: 0;
+}
+
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  background: var(--navy);
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  overscroll-behavior-inline: contain;
 }
 
 table {
   width: 100%;
+  min-width: 650px;
   border-collapse: collapse;
   font-size: 0.86rem;
 }
 
 thead th {
-  padding: 0.6rem 0.65rem;
-  background: var(--surface-raised);
-  border-bottom: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
+  padding: 0.55rem 0.65rem;
+  background: var(--navy);
+  border-bottom: 1px solid var(--rule);
+  color: var(--accent);
+  font-family: var(--font-geometric);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: var(--track-wide);
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
@@ -885,7 +1532,7 @@ thead th {
 
 tbody td {
   padding: 0.6rem 0.65rem;
-  border-bottom: 1px solid rgba(42, 51, 80, 0.6);
+  border-bottom: 1px solid var(--navy-line);
   vertical-align: top;
 }
 
@@ -903,7 +1550,7 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-  background: rgba(255, 255, 255, 0.025);
+  background: rgba(91, 140, 255, 0.06);
 }
 
 .amount {
@@ -914,34 +1561,267 @@ tbody tr:hover {
 
 .badge {
   display: inline-block;
-  padding: 0.1rem 0.5rem;
-  background: rgba(244, 201, 93, 0.14);
-  border-radius: 999px;
+  padding: 0.15rem 0.4rem;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 0;
   color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: var(--font-geometric);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   white-space: nowrap;
+}
+
+.table-scroll-hint {
+  display: none;
 }
 
 .empty {
   padding: 1.5rem;
   color: var(--muted);
-  text-align: center;
   font-size: 0.9rem;
+  text-align: center;
 }
 
+/* Panel relleno de acento de la composición de compra. */
 .total-line {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: 1rem;
   margin-top: 1rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--border);
+  padding: 0.7rem 0.9rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 0;
+}
+
+.total-line .muted {
+  color: rgba(36, 28, 0, 0.78);
+  font-family: var(--font-geometric);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: var(--track-mid);
+  text-transform: uppercase;
 }
 
 .total-line strong {
-  font-size: 1.15rem;
-  color: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-geometric);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+@media (max-width: 1180px) {
+  .sale-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .event-shortcuts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .carousel {
+    --hero-art-h: clamp(300px, 42vh, 400px);
+  }
+
+  .slide-title {
+    font-size: clamp(1.6rem, 5.6vw, 2.4rem);
+  }
+}
+
+/* Bajo 560 px el afiche deja de ser el fondo del texto: la leyenda pasa a un
+   rail plano debajo de la imagen para que el titular nunca se superponga. */
+@media (max-width: 560px) {
+  .topbar {
+    gap: 0.6rem;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .topbar-user {
+    padding-left: 0.6rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .app-main {
+    padding: 1rem 0.9rem 1.75rem;
+  }
+
+  .panel-title {
+    font-size: clamp(1.5rem, 8vw, 2.1rem);
+  }
+
+  .tabs {
+    padding: 0 0.55rem;
+  }
+
+  .tab {
+    padding: 0.75rem 0.55rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .carousel {
+    --hero-art-h: clamp(180px, 52vw, 260px);
+  }
+
+  .slide-caption {
+    position: relative;
+    z-index: 2;
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+    padding: 0.9rem 0.9rem 1rem;
+    background: var(--navy-raised);
+    border-top: 1px solid var(--rule);
+  }
+
+  .slide-title {
+    font-size: clamp(1.5rem, 8.4vw, 2rem);
+  }
+
+  .slide-rail {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .slide-rail li {
+    padding: 0;
+  }
+
+  .slide-rail li + li {
+    padding-top: 0.4rem;
+    border-top: 1px solid var(--rule);
+    border-left: none;
+  }
+
+  .rail-value {
+    font-size: 0.8rem;
+  }
+
+  .btn-buy {
+    justify-self: start;
+    padding: 0.75rem 1rem;
+  }
+
+  .carousel-nav {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .carousel-nav.prev {
+    left: 0.5rem;
+  }
+
+  .carousel-nav.next {
+    right: 0.5rem;
+  }
+
+  .carousel-dots {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+
+  .dot {
+    width: 22px;
+    height: 22px;
+  }
+
+  .dot::before {
+    inset: 8px 2px;
+  }
+
+  .operations-summary {
+    margin: 0.9rem 0 0;
+  }
+
+  .summary-item {
+    padding: 0.6rem 0.6rem;
+  }
+
+  .summary-item dt {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+  }
+
+  .summary-item dd {
+    font-size: 1.3rem;
+  }
+
+  .event-shortcuts {
+    display: flex;
+    gap: 0.6rem;
+    padding-bottom: 0.35rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .event-shortcut {
+    flex: 0 0 min(76vw, 260px);
+    scroll-snap-align: start;
+  }
+
+  .event-shortcuts-hint {
+    display: block;
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+    text-align: right;
+  }
+
+  .card {
+    padding: 0.95rem;
+  }
+
+  .sale-form {
+    grid-template-columns: 1fr;
+  }
+
+  .sale-form > .form-step--client,
+  .sale-form > .form-step--tickets {
+    grid-column: 1 / -1;
+  }
+
+  .payment-options {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-option {
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.65rem 0.8rem;
+    font-size: inherit;
+  }
+
+  .payment-option span,
+  .payment-option label {
+    font-size: 0.84rem;
+  }
+
+  .table-scroll-hint {
+    display: block;
+    margin: 0.65rem 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .sr-only {

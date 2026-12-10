@@ -24,6 +24,15 @@ function showTab(name) {
   }
 }
 
+/** Actualiza el resumen sólo con los eventos y compras ya disponibles. */
+function renderOperationsSummary(events, sales) {
+  document.querySelector('[data-testid="summary-events"]').textContent = String(events.length);
+  document.querySelector('[data-testid="summary-sales"]').textContent = String(sales.length);
+  document.querySelector('[data-testid="summary-tickets"]').textContent = String(
+    sales.reduce((total, sale) => total + Number(sale.quantity), 0)
+  );
+}
+
 async function boot() {
   const sessionUser = document.querySelector('[data-testid="session-user"]');
 
@@ -52,12 +61,17 @@ async function boot() {
     totalTickets: document.querySelector('#sales-total')
   });
 
+  function renderSales(currentSales) {
+    salesPanel.render(currentSales);
+    renderOperationsSummary(events, currentSales);
+  }
+
   const saleForm = createSaleForm({
     form: document.querySelector('#sale-form'),
     paymentMethods,
     async onSubmit(payload) {
       const sale = await api('/api/sales', { method: 'POST', body: payload });
-      salesPanel.render(await api('/api/sales'));
+      renderSales(await api('/api/sales'));
       return sale;
     }
   });
@@ -66,6 +80,7 @@ async function boot() {
     root: document.querySelector('[data-testid="carousel"]'),
     track: document.querySelector('#carousel-track'),
     dots: document.querySelector('#carousel-dots'),
+    shortcuts: document.querySelector('#event-shortcuts'),
     onBuy(eventId) {
       showTab('compra');
       saleForm.selectEvent(eventId);
@@ -93,7 +108,7 @@ async function boot() {
     showTab(tab.dataset.tab);
   });
 
-  salesPanel.render(sales);
+  renderSales(sales);
   saleForm.setEvents(events);
   carousel.render(events);
   showTab('eventos');
