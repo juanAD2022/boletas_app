@@ -113,7 +113,7 @@ quedan visibles únicamente los afiches y sus controles.
 | Botón `Comprar` | Dorado plano con chevron; salta a la pestaña de compra con ese evento ya seleccionado |
 | Flechas | Anterior y siguiente, rectangulares con filete dorado sobre los laterales del afiche |
 | Puntos | Barras rectas arriba a la derecha, una por concierto; indican la posición actual |
-| Resumen operativo | Lista vertical de tarjetas horizontales tipo pill, con miniatura cuadrada redondeada a la izquierda, valor y etiqueta en el centro, y chevron discreto a la derecha; conserva eventos próximos, compras registradas y boletas vendidas |
+| Resumen operativo | Lista vertical de tarjetas horizontales tipo pill, transparentes y con borde sutil, con miniatura cuadrada redondeada a la izquierda, valor y etiqueta en el centro, y chevron discreto a la derecha; conserva eventos próximos, compras registradas y boletas vendidas |
 | Selección rápida | Una tarjeta tipo póster por evento cargado, con franja de afiche, nombre en mayúsculas, fecha y recinto reales; la activa es el bloque relleno de dorado |
 
 **Datos del resumen:** se calculan únicamente con las colecciones `events` y
