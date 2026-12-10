@@ -579,6 +579,35 @@ button:disabled {
     linear-gradient(180deg, var(--navy) 0%, var(--bg-deep) 70%);
 }
 
+/* Fondo de concierto translúcido: la foto vive en una capa fija detrás de todo
+   el panel, con un velo navy que la apaga hasta dejarla como textura. El velo
+   no es uniforme: arriba (donde está el titular) es más denso que en los
+   laterales, así el público se adivina sin robar contraste al texto. */
+.app-body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: linear-gradient(180deg, rgba(5, 7, 14, 0.9) 0%, rgba(5, 7, 14, 0.8) 45%, rgba(5, 7, 14, 0.92) 100%),
+    radial-gradient(60rem 42rem at 50% 8%, rgba(244, 201, 93, 0.12), transparent 70%),
+    url("/img/fondo.jpg");
+  background-size: cover;
+  background-position: center 30%;
+  pointer-events: none;
+}
+
+/* Las superficies dejan pasar apenas el brillo cálido del fondo: siguen siendo
+   opacas para el texto, pero dejan de ser planchas negras. */
+.app-body .topbar {
+  background: linear-gradient(180deg, rgba(7, 13, 28, 0.88), rgba(5, 7, 14, 0.8));
+}
+
+.app-body .card,
+.app-body .operations-summary,
+.app-body .event-shortcut {
+  background-color: rgba(12, 21, 38, 0.94);
+}
+
 .app-body ::selection {
   background: rgba(91, 140, 255, 0.38);
   color: #fff;
