@@ -100,7 +100,8 @@ transparentes y con una leve inclinación. El escenario combina navy, violeta, n
 reflejos y degradados; el título editorial se mantiene grande y en alto contraste.
 Las tarjetas laterales son clickeables y las flechas mantienen el control principal.
 En móvil se muestra la activa a ancho completo y la leyenda pasa debajo del afiche para
-evitar solapamientos.
+evitar solapamientos. El contenedor del carrusel no pinta un fondo ni un marco propio:
+quedan visibles únicamente los afiches y sus controles.
 
 | Elemento | Descripción |
 | --- | --- |
