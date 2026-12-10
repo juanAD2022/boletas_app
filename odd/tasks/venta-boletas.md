@@ -127,3 +127,5 @@ L28 — Pedido del usuario: cambiar el estilo de los indicadores de `operations-
 L29 — Pedido del usuario: alinear los indicadores verticalmente y reducir el tamaño de sus componentes. Se compactó la columna `operations-summary`: ancho máximo de 26rem, separación de 0.45rem, altura mínima de 3.35rem, miniaturas de 2rem, tipografía y chevrons reducidos. La columna conserva la lectura horizontal interna de cada pill y queda visualmente alineada debajo del carrusel.
 
 L30 — Corrección del usuario: "dejes de forma vertical y le quites el fondo del componente". Se mantuvo la columna vertical compacta y se eliminó el relleno y la sombra de cada `.summary-item`; sólo permanecen el borde pill, la miniatura, el valor/etiqueta y el chevron.
+
+L31 — Pedido del usuario: "coloca los indicadores de forma horizontal uno al lado del otro". Se cambió `operations-summary` a una fila de tres pills transparentes con separación compacta; bajo 560 px se conserva el apilado vertical para evitar que las etiquetas se compriman. Capturas revisadas en 1440×900 y 390×844.

@@ -853,9 +853,9 @@ button:disabled {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.45rem;
-  width: min(100%, 26rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: min(100%, 56rem);
   margin: 0.55rem 0 0 clamp(0px, 2.4vw, 2rem);
   padding: 0;
   background: transparent;
@@ -2021,6 +2021,8 @@ tbody tr:hover {
   }
 
   .operations-summary {
+    grid-template-columns: 1fr;
+    width: 100%;
     margin: 0.9rem 0 0;
   }
 
