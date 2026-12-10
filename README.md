@@ -196,3 +196,4 @@ es adecuado para un despliegue público real sin cambiar la política de acceso.
 - No hay edición ni anulación de compras registradas.
 - El repositorio es local; publicarlo en GitHub queda a cargo del responsable de
   la entrega (ver el guion del video).
+# boletas_app
