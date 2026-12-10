@@ -20,6 +20,20 @@ test.describe('Ventana principal', () => {
     await expect(first.getByRole('heading', { level: 2 })).not.toBeEmpty();
   });
 
+  test('apila el carrusel con una tarjeta activa y laterales navegables', async ({ page }) => {
+    const slides = page.locator('[data-testid^="slide-"]');
+
+    await expect(slides.nth(0)).toHaveClass(/is-active/);
+    await expect(slides.nth(1)).toHaveClass(/is-right/);
+    await expect(slides.nth(3)).toHaveClass(/is-left/);
+
+    await page.locator('.carousel-nav.next').click();
+
+    await expect(slides.nth(1)).toHaveClass(/is-active/);
+    await expect(slides.nth(0)).toHaveClass(/is-left/);
+    await expect(slides.nth(2)).toHaveClass(/is-right/);
+  });
+
   test('el afiche del carrusel muestra fecha, recinto y precio en su rail', async ({ page }) => {
     const first = page.locator('[data-testid^="slide-"]').first();
     const rail = first.locator('.slide-rail');

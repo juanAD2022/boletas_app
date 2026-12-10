@@ -198,7 +198,8 @@ seleccionada (`inset 3px 0 0 var(--accent)`).
 | --- | --- |
 | `0.15s ease` | Transición de borde, fondo y foco (campos, botones, pestañas, opciones de pago, accesos rápidos) |
 | `0.1s ease` | Desplazamiento de 1px al presionar un botón (las flechas del carrusel lo anulan para conservar su centrado) |
-| `0.45s cubic-bezier(0.4, 0, 0.2, 1)` | Desplazamiento del carrusel |
+| `0.45s cubic-bezier(0.4, 0, 0.2, 1)` | Transición base del carrusel |
+| `0.55s cubic-bezier(0.22, 0.61, 0.36, 1)` | Reacomodo de tarjetas apiladas (activa, izquierda y derecha) |
 | `0.25s ease` | Entrada del panel de pestaña (`fade-in`: opacidad y 4px en Y) |
 
 **Movimiento reducido:** la hoja aplica una regla global `prefers-reduced-motion: reduce`
@@ -217,6 +218,7 @@ accesos rápidos; además hay un bloque específico que anula la transición del
 | `.panel-title` | Titular geométrico en mayúsculas, peso 800, interlineado 0.94; la segunda palabra va en `.is-gold` |
 | `.rail-head` | Micro-etiqueta seguida de un filete dorado que completa la línea |
 | `.operations-summary` | Tres bloques planos sobre `--navy` con filete dorado, esquinas `--edge-sm` y `margin-top: -1.5rem` para solaparse al marco del carrusel (sin solape bajo 560 px) |
+| `.carousel` | Escena de carrusel con tarjetas apiladas: la activa al centro a escala 1, anterior y siguiente a escala .78 con rotación Y, opacidad .58 y filtro de brillo; en móvil sólo la activa ocupa el ancho y la leyenda baja a un rail plano |
 | `.carousel` | Marco con filete dorado, `--edge` y `isolation: isolate` para que la leyenda no se pinte sobre el resumen; alto del afiche en la variable local `--hero-art-h` (`clamp(360px, 48vh, 470px)`; `clamp(300px, 42vh, 400px)` desde 900 px; `clamp(180px, 52vw, 260px)` bajo 560 px) |
 | `.slide::after` | Velo del póster: dos degradados oscuros (horizontal y vertical) y un brillo eléctrico superior derecho; el texto queda sobre casi negro |
 | `.slide-caption` | Leyenda en dos columnas (titular y CTA) sobre el velo en escritorio; bajo 560 px pasa a bloque estático bajo el afiche |

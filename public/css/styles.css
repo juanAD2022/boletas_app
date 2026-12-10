@@ -906,20 +906,67 @@ button:disabled {
 }
 
 .carousel-track {
-  display: flex;
-  transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  height: var(--hero-art-h);
+  perspective: 1200px;
 }
 
+/* Las tarjetas se apilan en una escena: la activa ocupa el centro y las
+   laterales quedan detrás, como un póster editorial desplegado. */
 .slide {
-  position: relative;
-  flex: 0 0 100%;
-  min-width: 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(58%, 760px);
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) translateX(0) scale(0.64) rotateY(0deg);
+  transform-origin: center;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.35s ease,
+    filter 0.35s ease;
+  will-change: transform, opacity;
+}
+
+.slide.is-active {
+  z-index: 5;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) translateX(0) scale(1) rotateY(0deg);
+  filter: brightness(1);
+}
+
+.slide.is-left {
+  z-index: 3;
+  opacity: 0.58;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-50%, -50%) translateX(-58%) scale(0.78) rotateY(14deg);
+  filter: brightness(0.52) saturate(0.72);
+}
+
+.slide.is-right {
+  z-index: 3;
+  opacity: 0.58;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-50%, -50%) translateX(58%) scale(0.78) rotateY(-14deg);
+  filter: brightness(0.52) saturate(0.72);
+}
+
+.slide:not(.is-active) .slide-caption {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .slide img {
   display: block;
   width: 100%;
-  height: var(--hero-art-h);
+  height: 100%;
   object-fit: cover;
 }
 
@@ -1742,6 +1789,44 @@ tbody tr:hover {
 
   .carousel {
     --hero-art-h: clamp(180px, 52vw, 260px);
+  }
+
+  /* En móvil queda una tarjeta central completa; las laterales siguen siendo
+     estados de navegación, pero no reducen el ancho útil del contenido. */
+  .carousel-track {
+    height: auto;
+    min-height: var(--hero-art-h);
+  }
+
+  .slide {
+    width: 100%;
+  }
+
+  .slide.is-left,
+  .slide.is-right {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -50%) translateX(0) scale(0.92);
+  }
+
+  .slide.is-active {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: var(--hero-art-h);
+    overflow: visible;
+    transform: none;
+  }
+
+  .slide.is-active img {
+    height: var(--hero-art-h);
+  }
+
+  .slide.is-active::after {
+    height: var(--hero-art-h);
+    bottom: auto;
   }
 
   .slide-caption {

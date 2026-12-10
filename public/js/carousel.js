@@ -28,10 +28,19 @@ export function createCarousel({ root, track, dots, shortcuts, onBuy }) {
   let timer = null;
 
   function update() {
-    track.style.transform = `translateX(-${index * 100}%)`;
+    const previousIndex = (index - 1 + events.length) % events.length;
+    const nextIndex = (index + 1) % events.length;
+
+    track.style.transform = '';
 
     track.querySelectorAll('.slide').forEach((slide, position) => {
+      slide.classList.remove('is-active', 'is-left', 'is-right');
+      slide.dataset.position = String(position);
       slide.setAttribute('aria-hidden', position === index ? 'false' : 'true');
+
+      if (position === index) slide.classList.add('is-active');
+      if (position === previousIndex) slide.classList.add('is-left');
+      if (position === nextIndex) slide.classList.add('is-right');
     });
 
     dots.querySelectorAll('.dot').forEach((dot, position) => {
@@ -66,7 +75,7 @@ export function createCarousel({ root, track, dots, shortcuts, onBuy }) {
     track.innerHTML = events
       .map(
         (event, position) => `
-          <article class="slide" data-testid="slide-${position}">
+          <article class="slide" data-testid="slide-${position}" data-position="${position}">
             <img
               src="${escapeHtml(event.imageUrl)}"
               alt="Afiche del concierto ${escapeHtml(event.name)}"
@@ -136,6 +145,13 @@ export function createCarousel({ root, track, dots, shortcuts, onBuy }) {
     const buyButton = event.target.closest('[data-buy]');
     if (buyButton) {
       onBuy(Number(buyButton.dataset.buy));
+      return;
+    }
+
+    const sideSlide = event.target.closest('.slide.is-left, .slide.is-right');
+    if (sideSlide) {
+      goTo(Number(sideSlide.dataset.position));
+      start();
       return;
     }
 
